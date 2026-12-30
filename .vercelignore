@@ -1,0 +1,9 @@
+data
+docs
+graphify-out
+tests
+supabase
+Gemini_Generated_Image_*.png
+public/konsep.html
+.env
+.env.local

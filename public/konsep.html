@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omah Pawon — 10 Konsep Desain Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Spectral:wght@400;500;600&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --studio-bg: #0e0d0c;
+      --studio-surface: #181614;
+      --studio-line: rgba(255, 255, 255, 0.1);
+      --studio-text: #f3eee6;
+      --studio-muted: #9e968b;
+      --studio-accent: #d4a017;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-hairline: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--studio-bg);
+      color: var(--studio-text);
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font-family: inherit; cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--studio-accent); outline-offset: 2px; }
+    img { display: block; max-width: 100%; }
+
+    /* ========== STAGE & CONCEPT SWITCH TRANSITIONS ========== */
+    .stage {
+      position: relative;
+      min-height: 100vh;
+      padding-bottom: 84px;
+      overflow-x: clip;
+    }
+
+    .concept-view {
+      display: none;
+      min-height: calc(100vh - 84px);
+    }
+    .concept-view.active {
+      display: block;
+      animation: conceptEnter 480ms var(--ease-out) both;
+    }
+
+    @keyframes conceptEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Curtain wipe overlay for dramatic concept/slide switches */
+    .wipe-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      transform: translateY(100%);
+      background: #171210;
+    }
+    .wipe-overlay.run {
+      animation: curtainWipe 620ms var(--ease-hairline) forwards;
+    }
+    @keyframes curtainWipe {
+      0% { transform: translateY(100%); }
+      45% { transform: translateY(0%); }
+      55% { transform: translateY(0%); }
+      100% { transform: translateY(-100%); }
+    }
+
+    /* Floating fly-to-cart particle */
+    .fly-dot {
+      position: fixed;
+      z-index: 120;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #d13428;
+      box-shadow: 0 4px 12px rgba(209, 52, 40, 0.5);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Studio Bottom Dock */
+    .studio-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      z-index: 100;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: calc(100vw - 24px);
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(18, 16, 14, 0.92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+    }
+    .dock-nums {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 4px;
+    }
+    .dock-nums::-webkit-scrollbar { display: none; }
+    .dock-btn {
+      flex-shrink: 0;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--studio-muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 180ms ease, color 180ms ease, transform 140ms ease;
+    }
+    .dock-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .dock-btn.active { background: #f3eee6; color: #161412; }
+    .dock-sep { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.14); flex-shrink: 0; }
+    .dock-pick {
+      flex-shrink: 0;
+      height: 34px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 999px;
+      background: #c0392b;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 180ms ease, transform 140ms ease;
+      white-space: nowrap;
+    }
+    .dock-pick:hover { background: #a93226; transform: translateY(-1px); }
+
+    /* Concept Info Bar (in normal flow so it never overlaps any concept header) */
+    .concept-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 40px;
+      padding: 0 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: #141210;
+      color: #f3eee6;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .concept-meta-bar strong { color: #f4c462; font-weight: 600; }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: none;
+      overflow-y: auto;
+      background: rgba(12, 11, 10, 0.96);
+      backdrop-filter: blur(16px);
+      padding: 28px 20px 104px;
+    }
+    .overview-modal.open { display: block; animation: conceptEnter 260ms var(--ease-out) both; }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 1240px;
+      margin: 24px auto 0;
+    }
+    .overview-card {
+      text-align: left;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #1a1816;
+      padding: 16px;
+      color: #f3eee6;
+      transition: transform 200ms var(--ease-out), border-color 200ms ease;
+    }
+    .overview-card:hover { transform: translateY(-4px); border-color: #d4a017; }
+    .overview-swatch {
+      height: 76px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      overflow: hidden;
+    }
+    .overview-card h3 { margin: 0; font-size: 15px; font-weight: 600; }
+    .overview-card p { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: #a79e93; }
+
+    /* Shared crisp line icon helper */
+    .icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Toast */
+    .studio-toast {
+      position: fixed;
+      left: 50%;
+      top: 16px;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 130;
+      opacity: 0;
+      pointer-events: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #1f6e43;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 220ms var(--ease-out), opacity 220ms ease;
+    }
+    .studio-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =====================================================================
+       CONCEPT 01 — PASAR MALAM CINEMATIC (Candlelit Dark Editorial)
+       ===================================================================== */
+    .c1 {
+      --bg: #14100e;
+      --surface: #1f1916;
+      --ink: #f3ece1;
+      --muted: #b0a293;
+      --accent: #e04f3e;
+      --gold: #c9a24b;
+      --line: rgba(243, 236, 225, 0.14);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .c1-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; max-width: 1280px; margin: 0 auto; padding: 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .c1-brand { font-family: "Playfair Display", serif; font-size: 24px; letter-spacing: -0.02em; }
+    .c1-hero {
+      max-width: 1280px; margin: 0 auto; padding: 48px 28px 36px;
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center;
+    }
+    .c1-hero h1 { font-family: "Playfair Display", serif; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; margin: 0; font-weight: 600; }
+    .c1-hero p { color: var(--muted); font-size: 16px; line-height: 1.65; margin: 20px 0 28px; max-width: 44ch; }
+    .c1-photo-frame {
+      position: relative; aspect-ratio: 4/3; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .c1-photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+    .c1-photo-frame:hover img { transform: scale(1.06); }
+    .c1-photo-veil {
+      position: absolute; inset: auto 0 0 0; padding: 24px;
+      background: linear-gradient(to top, rgba(20, 16, 14, 0.9), transparent);
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .c1-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 999px; border: 1px solid var(--gold);
+      background: transparent; color: var(--ink); font-size: 14px; font-weight: 500;
+      transition: background-color 220ms ease, color 220ms ease, transform 180ms ease;
+    }
+    .c1-btn:hover { background: var(--gold); color: #14100e; transform: translateY(-2px); }
+    .c1-btn-solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .c1-btn-solid:hover { background: #c53e2f; color: #fff; }
+    .c1-rail-wrap { max-width: 1280px; margin: 0 auto; padding: 16px 28px 48px; }
+    .c1-rail {
+      display: flex; gap: 20px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory;
+      scrollbar-width: thin; scrollbar-color: var(--gold) transparent;
+    }
+    .c1-card {
+      flex: 0 0 300px; scroll-snap-align: start; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      transition: transform 280ms var(--ease-out), border-color 280ms ease;
+    }
+    .c1-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .c1-card img { width: 100%; height: 196px; object-fit: cover; transition: transform 500ms var(--ease-out); }
+    .c1-card:hover img { transform: scale(1.07); }
+    .c1-card-body { padding: 18px; }
+    .c1-card-body h3 { font-family: "Playfair Display", serif; font-size: 20px; margin: 0 0 6px; font-weight: 500; }
+    .c1-card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .c1-drawer {
+      position: fixed; inset: 0 0 0 auto; width: min(420px, 100vw); z-index: 95;
+      background: #1a1412; border-left: 1px solid var(--gold); padding: 28px;
+      transform: translateX(100%); transition: transform 420ms var(--ease-hairline);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .c1-drawer.open { transform: translateX(0); }
+    .c1-dial { display: flex; gap: 8px; flex-wrap: wrap; }
+    .c1-dial button {
+      width: 52px; height: 52px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); font-weight: 600;
+      transition: transform 220ms var(--ease-out), background-color 200ms ease, border-color 200ms ease;
+    }
+    .c1-dial button.on { background: var(--gold); color: #14100e; border-color: var(--gold); transform: scale(1.1); }
+
+    /* =====================================================================
+       CONCEPT 02 — WARUNG MODERN BENTO (Kinetic Self-Order Kiosk)
+       ===================================================================== */
+    .c2 {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --ink: #1a1715;
+      --muted: #6c645c;
+      --accent: #d13428;
+      --gold: #e8b12d;
+      --line: rgba(26, 23, 21, 0.09);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .c2-wrap { max-width: 1280px; margin: 0 auto; padding: 20px 24px 40px; }
+    .c2-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line);
+    }
+    .c2-steps { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: #f1ede6; }
+    .c2-step {
+      padding: 8px 16px; border-radius: 999px; border: none; background: transparent;
+      color: var(--muted); font-size: 13px; font-weight: 600; transition: all 260ms var(--ease-out);
+    }
+    .c2-step.on { background: var(--ink); color: #fff; }
+    .c2-cart-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 18px; border-radius: 999px; border: none;
+      background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
+      transition: transform 180ms var(--ease-out);
+    }
+    .c2-cart-btn.bump { animation: bumpKiosk 320ms var(--ease-out); }
+    @keyframes bumpKiosk {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+    .c2-viewport { overflow: hidden; margin-top: 20px; border-radius: 24px; }
+    .c2-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 100%;
+      width: 100%;
+      transition: transform 520ms var(--ease-hairline);
+    }
+    .c2-slide { width: 100%; min-width: 0; padding: 0; }
+    .c2-bento {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 210px; gap: 16px;
+    }
+    .c2-tile {
+      position: relative; border-radius: 22px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line);
+      transition: transform 260ms var(--ease-out), box-shadow 260ms ease;
+    }
+    .c2-tile:hover { transform: translateY(-4px); box-shadow: 0 20px 34px -22px rgba(26, 23, 21, 0.35); }
+    .c2-tile.big { grid-column: span 2; grid-row: span 2; }
+    .c2-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 560ms var(--ease-out); }
+    .c2-tile:hover img { transform: scale(1.06); }
+    .c2-tile-overlay {
+      position: absolute; inset: auto 12px 12px 12px;
+      padding: 14px 16px; border-radius: 16px;
+      background: rgba(250, 248, 244, 0.94); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .c2-add {
+      height: 36px; width: 36px; border-radius: 999px; border: none;
+      background: var(--accent); color: #fff; font-size: 20px; font-weight: 600;
+      display: grid; place-items: center; transition: transform 180ms var(--ease-out);
+    }
+    .c2-add:hover { transform: scale(1.12) rotate(90deg); }
+    .c2-hero-card {
+      background: var(--ink); color: #fff; border-radius: 22px; padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      grid-column: span 2;
+    }
+
+    /* =====================================================================
+       CONCEPT 03 — KORAN KULINER (Editorial Broadsheet & Cursor Preview)
+       ===================================================================== */
+    .c3 {
+      --bg: #f2efe7;
+      --ink: #161614;
+      --muted: #5a574f;
+      --accent: #9e3124;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Spectral", Georgia, serif;
+      min-height: 100vh;
+    }
+    .c3-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
+    .c3-mast {
+      text-align: center; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink);
+      padding: 16px 0; position: relative;
+    }
+    .c3-mast::after {
+      content: ""; display: block; border-bottom: 1px solid var(--ink); margin-top: 14px; margin-bottom: -11px;
+    }
+    .c3-mast h1 { font-family: "Zilla Slab", serif; font-size: clamp(40px, 6vw, 72px); margin: 0; letter-spacing: -0.02em; line-height: 1; }
+    .c3-sub { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); padding: 10px 0 24px; border-bottom: 1px solid var(--ink); }
+    .c3-body { display: grid; grid-template-columns: 1.5fr 0.75fr; gap: 36px; margin-top: 24px; }
+    .c3-row {
+      display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 16px;
+      padding: 18px 0; border-bottom: 1px solid rgba(22, 22, 20, 0.22);
+      transition: padding-left 220ms var(--ease-out), color 180ms ease;
+      cursor: pointer;
+    }
+    .c3-row:hover { padding-left: 10px; color: var(--accent); }
+    .c3-num { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); }
+    .c3-row h3 { font-family: "Zilla Slab", serif; font-size: 24px; margin: 0; }
+    .c3-row p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+    .c3-price { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; }
+    .c3-slip {
+      border: 1.5px solid var(--ink); padding: 20px; background: #f8f5ee; align-self: start;
+      position: sticky; top: 20px;
+    }
+    .c3-slip h2 { font-family: "Zilla Slab", serif; font-size: 20px; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--ink); }
+    .c3-preview {
+      position: fixed; width: 220px; height: 160px; pointer-events: none; z-index: 85;
+      border: 2px solid var(--ink); background: #fff; overflow: hidden;
+      opacity: 0; transform: translate(-50%, -50%) scale(0.9) rotate(-3deg);
+      transition: opacity 180ms ease, transform 240ms var(--ease-out);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+    }
+    .c3-preview.show { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
+    .c3-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* =====================================================================
+       CONCEPT 04 — DAPUR MEJA ISOMETRIK (Hairline Precision Floor Plan)
+       ===================================================================== */
+    .c4 {
+      --bg: #f4f1ea;
+      --ink: #1f1d1a;
+      --dim: rgba(31, 29, 26, 0.22);
+      --hi: #c0392b;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Space Grotesk", sans-serif;
+    }
+    .c4-wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 60px; }
+    .c4-top {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      border-bottom: 1px solid var(--ink); padding-bottom: 16px;
+    }
+    .c4-top h1 { font-size: clamp(32px, 4.4vw, 52px); margin: 0; letter-spacing: -0.03em; line-height: 1; }
+    .c4-readout { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--hi); }
+    .c4-stage {
+      display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 28px; margin-top: 28px; align-items: start;
+    }
+    .c4-iso-box {
+      border: 1px solid var(--ink); background: var(--bg); padding: 20px; position: relative;
+    }
+    .c4-iso-svg { width: 100%; height: auto; display: block; }
+    .iso-table {
+      cursor: pointer;
+      transition: transform 680ms var(--ease-hairline);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .iso-table .sil { fill: var(--bg); stroke: var(--ink); stroke-width: 1.4; transition: stroke 260ms ease, stroke-width 260ms ease; }
+    .iso-table .crease { fill: none; stroke: var(--dim); stroke-width: 1; transition: stroke 260ms ease; }
+    .iso-table .seat { fill: var(--bg); stroke: var(--dim); stroke-width: 1.1; transition: stroke 260ms ease; }
+    .iso-table:hover .sil, .iso-table.active .sil { stroke: var(--hi); stroke-width: 2; }
+    .iso-table:hover .crease, .iso-table.active .crease { stroke: rgba(192, 57, 43, 0.45); }
+    .iso-table:hover .seat, .iso-table.active .seat { stroke: var(--hi); }
+    .c4-list { border-top: 1px solid var(--ink); }
+    .c4-item {
+      display: flex; justify-content: space-between; align-items: center; padding: 14px 4px;
+      border-bottom: 1px solid var(--dim); transition: border-color 180ms ease, padding-left 220ms var(--ease-hairline);
+      cursor: pointer;
+    }
+    .c4-item:hover { border-color: var(--hi); padding-left: 8px; }
+    .c4-mono { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: rgba(31, 29, 26, 0.65); }
+
+    /* =====================================================================
+       CONCEPT 05 — BISTRO KAMPOENG SOFT TACTILE (Cotton Letterpress)
+       ===================================================================== */
+    .c5 {
+      --bg: #efece6;
+      --surface: #faf8f5;
+      --ink: #2d231e;
+      --muted: #70635a;
+      --accent: #c8523b;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+    .c5-wrap { max-width: 1180px; margin: 0 auto; padding: 30px 24px 60px; }
+    .c5-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .c5-head h1 { font-family: "DM Serif Display", serif; font-size: 42px; margin: 0; font-weight: 400; }
+    .c5-tabs {
+      position: relative; display: inline-flex; padding: 5px; border-radius: 999px;
+      background: #e4dfd6; box-shadow: inset 0 2px 6px rgba(45, 35, 30, 0.08);
+    }
+    .c5-tab-pill {
+      position: absolute; top: 5px; bottom: 5px; left: 5px; width: 100px;
+      border-radius: 999px; background: var(--surface);
+      box-shadow: 0 3px 10px rgba(45, 35, 30, 0.14);
+      transition: transform 360ms var(--ease-out), width 360ms var(--ease-out);
+    }
+    .c5-tab {
+      position: relative; z-index: 1; border: none; background: transparent;
+      padding: 9px 18px; font-size: 13px; font-weight: 600; color: var(--muted);
+      transition: color 200ms ease;
+    }
+    .c5-tab.on { color: var(--ink); }
+    .c5-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 28px; }
+    .c5-card {
+      background: var(--surface); border-radius: 24px; padding: 14px;
+      border: 1px solid rgba(45, 35, 30, 0.06);
+      box-shadow: 0 10px 24px -14px rgba(45, 35, 30, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 180ms var(--ease-out), box-shadow 180ms ease;
+    }
+    .c5-card:hover { transform: translateY(-3px); }
+    .c5-card img { width: 100%; height: 185px; object-fit: cover; border-radius: 16px; }
+    .c5-press {
+      width: 100%; margin-top: 12px; padding: 11px; border-radius: 14px; border: none;
+      background: var(--accent); color: #fff; font-weight: 600; font-size: 13px;
+      box-shadow: 0 4px 0 #973725;
+      transition: transform 110ms ease, box-shadow 110ms ease;
+    }
+    .c5-press:active { transform: translateY(3px); box-shadow: 0 1px 0 #973725; }
+
+    /* =====================================================================
+       CONCEPT 06 — POSTER PASAR RAYA (Swiss Bold Color Fields)
+       ===================================================================== */
+    .c6 {
+      --field: #cc2b1d;
+      --ink: #111110;
+      --paper: #fbfbf8;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .c6-hero {
+      background: var(--field); color: #fbfbf8; padding: 28px 24px 36px;
+      transition: background-color 480ms var(--ease-hairline);
+      border-bottom: 3px solid var(--ink);
+    }
+    .c6-hero-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: end; }
+    .c6-poster-title {
+      font-family: "Big Shoulders Display", sans-serif;
+      font-size: clamp(64px, 10vw, 132px); line-height: 0.86; font-weight: 900; margin: 0; text-transform: uppercase;
+    }
+    .c6-field-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .c6-field-btns button {
+      border: 2px solid #fbfbf8; background: transparent; color: #fbfbf8;
+      padding: 8px 16px; font-weight: 700; font-size: 13px;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .c6-field-btns button.on { background: #fbfbf8; color: var(--ink); }
+    .c6-marquee {
+      overflow: hidden; border-bottom: 3px solid var(--ink); background: #e2a918; color: var(--ink);
+      padding: 10px 0; font-family: "Big Shoulders Display", sans-serif; font-size: 26px; font-weight: 800; letter-spacing: 0.04em;
+    }
+    .c6-marquee-track { display: flex; gap: 40px; white-space: nowrap; animation: ticker 18s linear infinite; width: max-content; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .c6-grid {
+      max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-left: 2px solid var(--ink);
+    }
+    .c6-cell {
+      border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 16px;
+      display: flex; flex-direction: column; gap: 10px; background: var(--paper);
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    .c6-cell:hover { background: var(--ink); color: var(--paper); }
+    .c6-cell img { width: 100%; height: 170px; object-fit: cover; border: 2px solid var(--ink); }
+
+    /* =====================================================================
+       CONCEPT 07 — CERITA RASA FULL-SCREEN SLIDES (Scrollytelling Deck)
+       ===================================================================== */
+    .c7 {
+      --bg: #f8f4ec;
+      --ink: #241914;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .c7-deck { position: relative; min-height: calc(100vh - 84px); overflow: hidden; }
+    .c7-track { display: flex; height: calc(100vh - 84px); min-height: 620px; width: 400%; transition: transform 680ms var(--ease-hairline); }
+    .c7-slide {
+      width: 25%; height: 100%; flex-shrink: 0; padding: 36px 40px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+      transition: background-color 600ms ease;
+    }
+    .c7-slide h1 { font-family: "Fraunces", serif; font-size: clamp(40px, 5.2vw, 68px); line-height: 1.04; margin: 0; }
+    .c7-slide img { width: 100%; max-height: 460px; object-fit: cover; border-radius: 28px; box-shadow: 0 30px 60px -28px rgba(0,0,0,0.45); }
+    .c7-controls {
+      position: absolute; right: 28px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 10px; z-index: 5;
+    }
+    .c7-dot {
+      width: 12px; height: 12px; border-radius: 999px; border: 2px solid currentColor;
+      background: transparent; padding: 0; transition: transform 220ms ease, background-color 220ms ease;
+    }
+    .c7-dot.on { background: currentColor; transform: scale(1.3); }
+    .c7-callout {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 20px;
+      padding: 10px 16px; border: 1px solid currentColor; border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+
+    /* =====================================================================
+       CONCEPT 08 — GALLERY KERAMIK MINIMAL (Atelier Tasting Menu)
+       ===================================================================== */
+    .c8 {
+      --bg: #f3f0ea;
+      --ink: #2b2520;
+      --muted: #72685f;
+      --accent: #3f5d52;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Hanken Grotesk", sans-serif;
+    }
+    .c8-wrap { max-width: 1200px; margin: 0 auto; padding: 40px 28px 60px; }
+    .c8-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 24px; border-bottom: 1px solid rgba(43, 37, 32, 0.14); }
+    .c8-head h1 { font-family: "Cormorant Garamond", serif; font-size: 52px; font-weight: 500; margin: 0; letter-spacing: -0.02em; }
+    .c8-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-top: 40px; }
+    .c8-frame { cursor: pointer; }
+    .c8-mat {
+      background: #eae5dc; padding: 24px; aspect-ratio: 4/3; overflow: hidden;
+      transition: background-color 300ms ease;
+    }
+    .c8-mat img { width: 100%; height: 100%; object-fit: cover; transition: transform 1100ms var(--ease-out); }
+    .c8-frame:hover .c8-mat img { transform: scale(1.06); }
+    .c8-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; }
+    .c8-meta h3 { font-family: "Cormorant Garamond", serif; font-size: 24px; font-weight: 500; margin: 0; }
+    .c8-meta span { font-size: 14px; color: var(--accent); font-weight: 500; }
+
+    /* =====================================================================
+       CONCEPT 09 — TERMINAL DAPUR CEPAT (Split-Pane Speed Kiosk + KDS)
+       ===================================================================== */
+    .c9 {
+      --bg: #121110;
+      --surface: #1b1917;
+      --ink: #eceae4;
+      --muted: #989186;
+      --accent: #e69f24;
+      --line: rgba(236, 234, 228, 0.1);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+    }
+    .c9-shell { display: grid; grid-template-columns: 1fr 380px; min-height: calc(100vh - 84px); }
+    .c9-left { padding: 22px 24px; border-right: 1px solid var(--line); }
+    .c9-cmd {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+    }
+    .c9-cmd input { flex: 1; border: none; background: transparent; color: var(--ink); font-size: 14px; outline: none; }
+    .c9-kbd { font-family: "IBM Plex Mono", monospace; font-size: 11px; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); }
+    .c9-rows { margin-top: 18px; border-top: 1px solid var(--line); }
+    .c9-row {
+      display: grid; grid-template-columns: 56px 1fr auto auto; gap: 14px; align-items: center;
+      padding: 12px 6px; border-bottom: 1px solid var(--line); transition: background-color 140ms ease;
+    }
+    .c9-row:hover { background: rgba(255, 255, 255, 0.03); }
+    .c9-row img { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; }
+    .c9-right { padding: 22px; background: #161412; display: flex; flex-direction: column; gap: 16px; }
+    .c9-ticket {
+      border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 16px;
+    }
+    .c9-kds-btn {
+      width: 100%; padding: 11px; border-radius: 8px; border: none; background: var(--accent);
+      color: #121110; font-weight: 700; font-size: 13px; transition: opacity 150ms ease;
+    }
+    .c9-kds-btn:hover { opacity: 0.9; }
+
+    /* =====================================================================
+       CONCEPT 10 — RIFFLE KARTU NUSANTARA (3D Fanned Stack + Thermal Receipt)
+       ===================================================================== */
+    .c10 {
+      --bg: #f6f0e4;
+      --ink: #2c1d16;
+      --accent: #c0392b;
+      --green: #247a4b;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .c10-wrap { max-width: 1240px; margin: 0 auto; padding: 30px 24px 60px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    .c10-deck {
+      position: relative; height: 440px; display: flex; align-items: center; justify-content: center;
+      perspective: 1100px;
+    }
+    .c10-card {
+      position: absolute; width: 290px; height: 390px; border-radius: 22px; overflow: hidden;
+      background: #fffdf7; border: 1.5px solid rgba(44, 29, 22, 0.14);
+      box-shadow: 0 24px 48px -20px rgba(44, 29, 22, 0.35);
+      cursor: pointer;
+      transition: transform 620ms var(--ease-hairline), box-shadow 300ms ease, z-index 0s;
+    }
+    .c10-card img { width: 100%; height: 240px; object-fit: cover; }
+    .c10-card-body { padding: 16px 18px; }
+    .c10-card-body h3 { font-family: "Fraunces", serif; font-size: 22px; margin: 0 0 6px; }
+    .c10-printer-slot {
+      height: 18px; border-radius: 999px; background: #2c1d16;
+      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.6); position: relative; z-index: 3;
+    }
+    .c10-receipt-clip { overflow: hidden; padding: 0 18px 24px; margin-top: -6px; }
+    .c10-receipt {
+      background: #fffdf7; border: 1px dashed rgba(44, 29, 22, 0.3); border-top: none;
+      padding: 20px 18px; font-family: "IBM Plex Mono", monospace; font-size: 12px;
+      box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.25);
+      transform: translateY(-20px); opacity: 0.96;
+      transition: transform 700ms var(--ease-hairline);
+    }
+    .c10-receipt.printed { animation: printOut 900ms var(--ease-hairline) both; }
+    @keyframes printOut {
+      0% { transform: translateY(-95%); opacity: 0.2; }
+      100% { transform: translateY(0%); opacity: 1; }
+    }
+
+    @media (max-width: 960px) {
+      .c1-hero, .c3-body, .c4-stage, .c6-hero-inner, .c7-slide, .c9-shell, .c10-wrap {
+        grid-template-columns: 1fr;
+      }
+      .c2-bento, .c6-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .c2-tile.big { grid-column: span 2; grid-row: span 1; }
+      .c8-grid { grid-template-columns: 1fr 1fr; }
+      .concept-meta-bar { display: none; }
+    }
+    @media (max-width: 600px) {
+      .c2-bento, .c6-grid, .c8-grid { grid-template-columns: 1fr; }
+      .c2-tile.big, .c2-hero-card { grid-column: span 1; }
+      .c10-deck { height: 390px; }
+      .c10-card { width: 250px; height: 350px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="wipe" class="wipe-overlay"></div>
+  <div id="toast" class="studio-toast" role="status">Ditambahkan ke keranjang</div>
+  <div id="metaBar" class="concept-meta-bar">
+    <span>Konsep <strong id="metaNum">01</strong>/10</span>
+    <span id="metaName">Pasar Malam Cinematic</span>
+  </div>
+
+  <main class="stage">
+    <!-- ==================== 01. PASAR MALAM CINEMATIC ==================== -->
+    <section class="concept-view c1 active" data-id="1" data-name="Pasar Malam Cinematic">
+      <nav class="c1-nav">
+        <div class="c1-brand">Omah Pawon</div>
+        <button class="c1-btn" id="c1OpenDrawer">Meja <span id="c1Table">5</span> · Pilih</button>
+      </nav>
+      <div class="c1-hero">
+        <div>
+          <h1 id="c1HeroTitle">Rendang Daging<br />Sapi Minang</h1>
+          <p>Daging sapi pilihan dimasak perlahan bersama santan kental, serai, daun jeruk, dan racikan rempah otentik Minangkabau.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <button class="c1-btn c1-btn-solid" id="c1OrderBtn">Pesan · Rp 32.000</button>
+            <button class="c1-btn" id="c1NextDish">Ganti Hidangan</button>
+          </div>
+        </div>
+        <div class="c1-photo-frame">
+          <img id="c1HeroImg" src="/images/rendang.jpg" alt="Rendang Daging Sapi Minang" />
+          <div class="c1-photo-veil">
+            <div>
+              <div id="c1HeroRegion" style="font-size:12px;color:#c9a24b;">Sumatera Barat</div>
+              <div id="c1HeroSub" style="font-family:'Playfair Display',serif;font-size:22px;">Signature Malam Ini</div>
+            </div>
+            <div class="tabular" id="c1HeroPrice" style="font-size:20px;font-weight:600;">Rp 32.000</div>
+          </div>
+        </div>
+      </div>
+      <div class="c1-rail-wrap">
+        <div class="c1-rail" id="c1Rail"></div>
+      </div>
+      <aside class="c1-drawer" id="c1Drawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="font-family:'Playfair Display',serif;margin:0;">Pilih Nomor Meja</h2>
+          <button class="c1-btn" style="padding:6px 14px;" id="c1CloseDrawer">Tutup</button>
+        </div>
+        <p style="color:var(--muted);font-size:14px;margin:0;">Tanpa login — pilih meja tempat Anda duduk.</p>
+        <div class="c1-dial" id="c1Dial"></div>
+      </aside>
+    </section>
+
+    <!-- ==================== 02. WARUNG MODERN BENTO ==================== -->
+    <section class="concept-view c2" data-id="2" data-name="Warung Modern Bento">
+      <div class="c2-wrap">
+        <header class="c2-header">
+          <div style="font-weight:800;font-size:20px;letter-spacing:-0.02em;">Omah Pawon</div>
+          <div class="c2-steps">
+            <button class="c2-step on" data-c2slide="0">1. Menu Bento</button>
+            <button class="c2-step" data-c2slide="1">2. Pilih Meja</button>
+            <button class="c2-step" data-c2slide="2">3. Status Dapur</button>
+          </div>
+          <button class="c2-cart-btn" id="c2CartBtn">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            <span class="tabular" id="c2CartCount">0</span> item · <span class="tabular" id="c2CartTotal">Rp 0</span>
+          </button>
+        </header>
+        <div class="c2-viewport">
+          <div class="c2-track" id="c2Track">
+            <div class="c2-slide">
+              <div class="c2-bento">
+                <article class="c2-tile big">
+                  <img src="/images/rendang.jpg" alt="Rendang" />
+                  <div class="c2-tile-overlay">
+                    <div>
+                      <div style="font-size:12px;color:var(--accent);font-weight:700;">Terlaris</div>
+                      <div style="font-weight:800;font-size:20px;">Rendang Daging Sapi Minang</div>
+                      <div class="tabular" style="font-size:14px;color:var(--muted);">Rp 32.000</div>
+                    </div>
+                    <button class="c2-add" onclick="flyToCart(this,'c2CartBtn','Rendang Sapi',32000)">+</button>
+                  </div>
+                </article>
+                <article class="c2-tile">
+                  <img src="/images/sate.jpg" alt="Sate Maranggi" />
+                  <div class="c2-tile-overlay">
+                    <div>
+                      <div style="font-weight:700;font-size:14px;">Sate Maranggi</div>
+                      <div class="tabular" style="font-size:12px;color:var(--muted);">Rp 30.000</div>
+                    </div>
+                    <button class="c2-add" onclick="flyToCart(this,'c2CartBtn','Sate Maranggi',30000)">+</button>
+                  </div>
+                </article>
+                <article class="c2-tile">
+                  <img src="/images/rawon.jpg" alt="Rawon Surabaya" />
+                  <div class="c2-tile-overlay">
+                    <div>
+                      <div style="font-weight:700;font-size:14px;">Rawon Surabaya</div>
+                      <div class="tabular" style="font-size:12px;color:var(--muted);">Rp 26.000</div>
+                    </div>
+                    <button class="c2-add" onclick="flyToCart(this,'c2CartBtn','Rawon Surabaya',26000)">+</button>
+                  </div>
+                </article>
+                <div class="c2-hero-card">
+                  <div>
+                    <div style="color:var(--gold);font-weight:700;font-size:12px;">Promo MERDEKA17</div>
+                    <h2 style="font-size:26px;margin:6px 0 0;line-height:1.15;">Diskon 17% otomatis di keranjang</h2>
+                  </div>
+                  <div style="display:flex;gap:10px;">
+                    <button class="c2-cart-btn" style="background:var(--gold);color:#1a1715;" onclick="setC2Slide(1)">Pilih Meja →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="c2-slide">
+              <div style="background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px;text-align:center;min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+                <h2 style="font-size:32px;margin:0 0 8px;">Duduk di meja mana?</h2>
+                <p style="color:var(--muted);margin:0 0 24px;">Tanpa login. Langsung pilih lalu pesan.</p>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+                  <button class="c2-cart-btn" style="background:var(--ink);" onclick="setC2Slide(0);toastMsg('Meja 1 dipilih')">Meja 1</button>
+                  <button class="c2-cart-btn" style="background:var(--ink);" onclick="setC2Slide(0);toastMsg('Meja 2 dipilih')">Meja 2</button>
+                  <button class="c2-cart-btn" onclick="setC2Slide(0);toastMsg('Meja 5 dipilih')">Meja 5</button>
+                  <button class="c2-cart-btn" style="background:var(--ink);" onclick="setC2Slide(0);toastMsg('Meja 8 dipilih')">Meja 8</button>
+                  <button class="c2-cart-btn" onclick="setC2Slide(0);toastMsg('Mode Pesan Antar aktif')">Pesan Antar</button>
+                </div>
+              </div>
+            </div>
+            <div class="c2-slide">
+              <div style="background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px;min-height:420px;">
+                <h2 style="margin:0 0 20px;font-size:28px;">Pelacakan Dapur Real-Time</h2>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;">
+                  <div style="padding:18px;border-radius:16px;background:#d4efdf;color:#145a32;font-weight:700;">1. Diterima (Lunas)</div>
+                  <div style="padding:18px;border-radius:16px;background:#fef5d4;color:#6e4f05;font-weight:700;">2. Dimasak</div>
+                  <div style="padding:18px;border-radius:16px;background:#f1ede6;color:#6c645c;font-weight:600;">3. Disajikan</div>
+                  <div style="padding:18px;border-radius:16px;background:#f1ede6;color:#6c645c;font-weight:600;">4. Selesai</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. KORAN KULINER ==================== -->
+    <section class="concept-view c3" data-id="3" data-name="Koran Kuliner">
+      <div class="c3-wrap">
+        <div class="c3-mast">
+          <h1>Omah Pawon</h1>
+        </div>
+        <div class="c3-sub">
+          <span>EDISI HARIAN · MEJA 05</span>
+          <span>ARAHKAN KURSOR KE BARIS MENU</span>
+          <span>PROMO MERDEKA17</span>
+        </div>
+        <div class="c3-body">
+          <div id="c3List"></div>
+          <aside class="c3-slip">
+            <h2>Lembar Pesanan</h2>
+            <div id="c3SlipItems" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);">Klik baris menu untuk menambah pesanan.</div>
+            <div style="display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--ink);font-family:'IBM Plex Mono',monospace;font-weight:600;">
+              <span>Total</span>
+              <span class="tabular" id="c3Total">Rp 0</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="c3-preview" id="c3Preview"><img id="c3PreviewImg" src="/images/rendang.jpg" alt="Preview" /></div>
+    </section>
+
+    <!-- ==================== 04. DAPUR MEJA ISOMETRIK (Hairline) ==================== -->
+    <section class="concept-view c4" data-id="4" data-name="Dapur Meja Isometrik (Hairline)">
+      <div class="c4-wrap">
+        <div class="c4-top">
+          <div>
+            <h1>Denah Meja Isometrik</h1>
+            <div style="font-size:14px;color:rgba(31,29,26,0.65);margin-top:6px;">Klik meja langsung di denah garis satu-stroke. Hover memicu efek riak jarak (<em>distance stagger</em>).</div>
+          </div>
+          <div class="c4-readout" id="c4Readout">rest · meja 05</div>
+        </div>
+        <div class="c4-stage">
+          <div class="c4-iso-box">
+            <svg id="c4Svg" class="c4-iso-svg" viewBox="0 0 640 380" aria-label="Denah meja isometrik Omah Pawon"></svg>
+          </div>
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;margin-bottom:10px;color:var(--hi);">Menu Terpilih · <span id="c4SelectedTable">Meja 05</span></div>
+            <div class="c4-list" id="c4Menu"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. BISTRO KAMPOENG SOFT TACTILE ==================== -->
+    <section class="concept-view c5" data-id="5" data-name="Bistro Kampoeng Soft Tactile">
+      <div class="c5-wrap">
+        <div class="c5-head">
+          <h1>Omah Pawon</h1>
+          <div class="c5-tabs" id="c5Tabs">
+            <div class="c5-tab-pill" id="c5Pill"></div>
+            <button class="c5-tab on" data-c5cat="all">Semua</button>
+            <button class="c5-tab" data-c5cat="makan">Hidangan</button>
+            <button class="c5-tab" data-c5cat="minum">Minuman</button>
+          </div>
+        </div>
+        <div class="c5-grid" id="c5Grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. POSTER PASAR RAYA ==================== -->
+    <section class="concept-view c6" data-id="6" data-name="Poster Pasar Raya">
+      <div class="c6-hero" id="c6Hero">
+        <div class="c6-hero-inner">
+          <div>
+            <h1 class="c6-poster-title" id="c6Title">MAKAN<br />SIANG.</h1>
+            <div class="c6-field-btns">
+              <button class="on" data-field="#cc2b1d" data-img="/images/rendang.jpg" data-title="MAKAN&#10;SIANG.">Makan Siang</button>
+              <button data-field="#2c1810" data-img="/images/sate.jpg" data-title="MAKAN&#10;MALAM.">Makan Malam</button>
+              <button data-field="#1f6e43" data-img="/images/es-pisang-ijo.jpg" data-title="MINUM&#10;SEGAR.">Minuman</button>
+              <button data-field="#b37800" data-img="/images/rawon.jpg" data-title="SARAPAN&#10;HANGAT.">Sarapan</button>
+            </div>
+          </div>
+          <div style="border:3px solid #fbfbf8;overflow:hidden;aspect-ratio:4/3;">
+            <img id="c6HeroImg" src="/images/rendang.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Poster" />
+          </div>
+        </div>
+      </div>
+      <div class="c6-marquee">
+        <div class="c6-marquee-track">
+          <span>RENDANG MINANG · RP 32.000</span><span>SATE MARANGGI · RP 30.000</span><span>RAWON SURABAYA · RP 26.000</span><span>ES PISANG IJO · RP 16.000</span><span>PROMO MERDEKA17</span>
+          <span>RENDANG MINANG · RP 32.000</span><span>SATE MARANGGI · RP 30.000</span><span>RAWON SURABAYA · RP 26.000</span><span>ES PISANG IJO · RP 16.000</span><span>PROMO MERDEKA17</span>
+        </div>
+      </div>
+      <div class="c6-grid" id="c6Grid"></div>
+    </section>
+
+    <!-- ==================== 07. CERITA RASA FULL-SCREEN SLIDES ==================== -->
+    <section class="concept-view c7" data-id="7" data-name="Cerita Rasa Full-Screen Slides">
+      <div class="c7-deck">
+        <div class="c7-controls" id="c7Dots"></div>
+        <div class="c7-track" id="c7Track">
+          <div class="c7-slide" style="background:#f6e9ce;color:#2c1810;">
+            <div>
+              <div style="font-size:13px;font-weight:700;opacity:0.65;">Bab 01 — Hidangan Utama</div>
+              <h1>Rendang<br />Minangkabau</h1>
+              <p style="font-size:16px;line-height:1.65;max-width:42ch;opacity:0.85;">Dimasak perlahan dalam santan dan rempah hingga meresap sempurna ke serat daging.</p>
+              <button class="c7-callout" style="background:#2c1810;color:#fff;border:none;cursor:pointer;" onclick="addDemo('Rendang Daging Sapi Minang',32000,this)">Pesan · Rp 32.000</button>
+              <button class="c7-callout" style="background:transparent;cursor:pointer;" onclick="setC7(1)">Slide Berikutnya →</button>
+            </div>
+            <img src="/images/rendang.jpg" alt="Rendang" />
+          </div>
+          <div class="c7-slide" style="background:#2b1610;color:#f7eee5;">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#f0b849;">Bab 02 — Panggangan Arang</div>
+              <h1>Sate Maranggi<br />Purwakarta</h1>
+              <p style="font-size:16px;line-height:1.65;max-width:42ch;opacity:0.85;">Marinasi ketumbar manis dibakar di atas bara arang dengan sambal tomat cabai segar.</p>
+              <button class="c7-callout" style="background:#e04f3e;color:#fff;border:none;cursor:pointer;" onclick="addDemo('Sate Maranggi Purwakarta',30000,this)">Pesan · Rp 30.000</button>
+              <button class="c7-callout" style="background:transparent;color:#fff;cursor:pointer;" onclick="setC7(2)">Slide Berikutnya →</button>
+            </div>
+            <img src="/images/sate.jpg" alt="Sate Maranggi" />
+          </div>
+          <div class="c7-slide" style="background:#1c1916;color:#f3ece1;">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#d4a017;">Bab 03 — Kuah Rempah</div>
+              <h1>Rawon Daging<br />Surabaya</h1>
+              <p style="font-size:16px;line-height:1.65;max-width:42ch;opacity:0.85;">Kuah hitam kluwek khas Jawa Timur dengan telur asin, tauge pendek, dan kerupuk renyah.</p>
+              <button class="c7-callout" style="background:#d4a017;color:#1c1916;border:none;cursor:pointer;" onclick="addDemo('Rawon Daging Surabaya',26000,this)">Pesan · Rp 26.000</button>
+              <button class="c7-callout" style="background:transparent;color:#fff;cursor:pointer;" onclick="setC7(3)">Slide Berikutnya →</button>
+            </div>
+            <img src="/images/rawon.jpg" alt="Rawon" />
+          </div>
+          <div class="c7-slide" style="background:#e2eee6;color:#173124;">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#1f6e43;">Bab 04 — Penutup Segar</div>
+              <h1>Es Pisang Ijo<br />Makassar</h1>
+              <p style="font-size:16px;line-height:1.65;max-width:42ch;opacity:0.85;">Balutan pandan lembut, bubur sumsum gurih, dan sirup cocopandan menyegarkan.</p>
+              <button class="c7-callout" style="background:#1f6e43;color:#fff;border:none;cursor:pointer;" onclick="addDemo('Es Pisang Ijo Makassar',16000,this)">Pesan · Rp 16.000</button>
+              <button class="c7-callout" style="background:transparent;cursor:pointer;" onclick="setC7(0)">Ulang dari Awal</button>
+            </div>
+            <img src="/images/es-pisang-ijo.jpg" alt="Es Pisang Ijo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08. GALLERY KERAMIK MINIMAL ==================== -->
+    <section class="concept-view c8" data-id="8" data-name="Gallery Keramik Minimal">
+      <div class="c8-wrap">
+        <div class="c8-head">
+          <h1>Omah Pawon</h1>
+          <span style="font-size:14px;color:var(--muted);">Daftar Hidangan · Meja 05</span>
+        </div>
+        <div class="c8-grid" id="c8Grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 09. TERMINAL DAPUR CEPAT ==================== -->
+    <section class="concept-view c9" data-id="9" data-name="Terminal Dapur Cepat (KDS)">
+      <div class="c9-shell">
+        <div class="c9-left">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <strong style="font-size:18px;">Omah Pawon · Quick Order</strong>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);">MEJA 05</span>
+          </div>
+          <div class="c9-cmd">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="c9Search" placeholder="Ketik nama hidangan untuk filter cepat..." />
+            <span class="c9-kbd">/</span>
+          </div>
+          <div class="c9-rows" id="c9Rows"></div>
+        </div>
+        <aside class="c9-right">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);">LIVE RECEIPT &amp; KDS PREVIEW</div>
+          <div class="c9-ticket" id="c9Ticket">
+            <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;">
+              <span>#OP-2026-0842</span>
+              <span id="c9StatusBadge" style="color:var(--accent);">MENUNGGU ACC</span>
+            </div>
+            <div id="c9Items" style="margin:14px 0;font-size:13px;color:var(--muted);">Tambahkan menu di sebelah kiri.</div>
+            <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-weight:700;">
+              <span>Total</span>
+              <span class="tabular" id="c9Total">Rp 0</span>
+            </div>
+            <button class="c9-kds-btn" style="margin-top:14px;" id="c9AdvanceBtn">ACC &amp; Majukan Status Dapur</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 10. RIFFLE KARTU NUSANTARA ==================== -->
+    <section class="concept-view c10" data-id="10" data-name="Riffle Kartu Nusantara">
+      <div class="c10-wrap">
+        <div>
+          <h1 style="font-family:'Fraunces',serif;font-size:clamp(34px,4.5vw,56px);line-height:1.05;margin:0 0 10px;">Kipas Menu<br />Nusantara</h1>
+          <p style="color:rgba(44,29,22,0.7);margin:0 0 12px;">Klik kartu mana saja untuk menariknya ke depan. Arahkan kursor untuk mengipas tumpukan 3D (<em>Hairline Riffle</em>).</p>
+          <div class="c10-deck" id="c10Deck"></div>
+        </div>
+        <div>
+          <div class="c10-printer-slot"></div>
+          <div class="c10-receipt-clip">
+            <div class="c10-receipt printed" id="c10Receipt">
+              <div style="text-align:center;font-weight:700;">OMAH PAWON</div>
+              <div style="text-align:center;font-size:11px;opacity:0.7;margin-bottom:10px;">STRUK TERMAL · MEJA 05</div>
+              <div style="border-top:1px dashed rgba(44,29,22,0.3);padding-top:10px;" id="c10ReceiptBody">
+                1× Rendang Daging Sapi<br />
+                1× Es Pisang Ijo
+              </div>
+              <div style="display:flex;justify-content:space-between;border-top:1px dashed rgba(44,29,22,0.3);margin-top:12px;padding-top:10px;font-weight:700;">
+                <span>TOTAL</span>
+                <span class="tabular" id="c10Total">Rp 48.000</span>
+              </div>
+            </div>
+          </div>
+          <button class="c5-press" style="background:var(--accent);box-shadow:0 4px 0 #8a261c;" onclick="reprintReceipt()">Cetak Ulang Struk (Animasi Printer)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Overview Grid Modal -->
+  <div class="overview-modal" id="overviewModal">
+    <div style="max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <h2 style="margin:0;font-family:'Playfair Display',serif;font-size:32px;">10 Konsep Desain Omah Pawon</h2>
+        <p style="margin:4px 0 0;color:#9e968b;font-size:14px;">Klik salah satu kartu untuk membuka pratinjau penuh dan mencoba animasinya.</p>
+      </div>
+      <button class="dock-btn active" id="closeOverview">Tutup</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- Studio Switcher Dock -->
+  <nav class="studio-dock" aria-label="Pilih Konsep Desain">
+    <button class="dock-btn" id="prevBtn" title="Konsep sebelumnya">←</button>
+    <div class="dock-nums" id="dockNums"></div>
+    <button class="dock-btn" id="nextBtn" title="Konsep berikutnya">→</button>
+    <div class="dock-sep"></div>
+    <button class="dock-btn" id="overviewBtn">Grid 10</button>
+    <button class="dock-pick" id="pickHintBtn">Pilih Ini</button>
+  </nav>
+
+  <script>
+    const DISHES = [
+      { slug: 'rendang', name: 'Rendang Daging Sapi Minang', region: 'Sumatera Barat', cat: 'makan', price: 32000, img: '/images/rendang.jpg', desc: 'Daging sapi masak lambat dalam santan dan rempah Minangkabau.' },
+      { slug: 'sate', name: 'Sate Maranggi Purwakarta', region: 'Jawa Barat', cat: 'makan', price: 30000, img: '/images/sate.jpg', desc: 'Sate daging sapi marinasi ketumbar manis dibakar arang.' },
+      { slug: 'rawon', name: 'Rawon Daging Surabaya', region: 'Jawa Timur', cat: 'makan', price: 26000, img: '/images/rawon.jpg', desc: 'Sup daging sapi kuah hitam kluwek dengan telur asin.' },
+      { slug: 'pisang', name: 'Es Pisang Ijo Makassar', region: 'Sulawesi Selatan', cat: 'minum', price: 16000, img: '/images/es-pisang-ijo.jpg', desc: 'Pisang raja balut pandan dengan bubur sumsum dan cocopandan.' },
+    ];
+
+    const CONCEPTS = [
+      { id: 1, name: 'Pasar Malam Cinematic', desc: 'Dark candlelit editorial, rail filmstrip, drawer meja geser.', swatch: 'linear-gradient(135deg,#171210,#5c3022)', ink: '#f3ece1', tag: 'Dark · Editorial' },
+      { id: 2, name: 'Warung Modern Bento', desc: 'Grid bento 2×2, slide step horizontal, fly-to-cart Bezier.', swatch: 'linear-gradient(135deg,#faf8f4,#e8b12d)', ink: '#1a1715', tag: 'Kiosk · Kinetic' },
+      { id: 3, name: 'Koran Kuliner', desc: 'Broadsheet koran, garis ganda, foto mengambang ikuti kursor.', swatch: 'linear-gradient(135deg,#f2efe7,#9e3124)', ink: '#161614', tag: 'Broadsheet · Type' },
+      { id: 4, name: 'Dapur Meja Isometrik', desc: 'Denah meja isometrik satu-stroke interaktif ala Hairline.', swatch: 'linear-gradient(135deg,#f4f1ea,#c0392b)', ink: '#1f1d1a', tag: 'Hairline · 3D Line' },
+      { id: 5, name: 'Bistro Kampoeng Soft', desc: 'Kertas kapas, kapsul tab meluncur elastis, tombol tekan fisik.', swatch: 'linear-gradient(135deg,#efece6,#c8523b)', ink: '#2d231e', tag: 'Tactile · Soft' },
+      { id: 6, name: 'Poster Pasar Raya', desc: 'Swiss bold poster, blok warna solid penuh, marquee berjalan.', swatch: 'linear-gradient(135deg,#cc2b1d,#e2a918)', ink: '#fbfbf8', tag: 'Swiss · Poster' },
+      { id: 7, name: 'Cerita Rasa Slides', desc: 'Full-screen slide deck per bab kategori dengan parallax halus.', swatch: 'linear-gradient(135deg,#2b1610,#1f6e43)', ink: '#f7eee5', tag: 'Deck · Story' },
+      { id: 8, name: 'Gallery Keramik Minimal', desc: 'Ruang lega fine-dining, bingkai matted, Ken Burns zoom.', swatch: 'linear-gradient(135deg,#f3f0ea,#3f5d52)', ink: '#2b2520', tag: 'Atelier · Calm' },
+      { id: 9, name: 'Terminal Dapur Cepat', desc: 'Split-pane cepat + struk live + KDS admin dark mode.', swatch: 'linear-gradient(135deg,#121110,#e69f24)', ink: '#eceae4', tag: 'KDS · Speed' },
+      { id: 10, name: 'Riffle Kartu Nusantara', desc: 'Tumpukan kartu kipas 3D + struk termal keluar dari printer.', swatch: 'linear-gradient(135deg,#f6f0e4,#2c1d16)', ink: '#2c1d16', tag: 'Riffle · 3D Deck' },
+    ];
+
+    const rp = (n) => 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    let currentId = 1;
+    let demoCart = [];
+
+    function toastMsg(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastMsg._t);
+      toastMsg._t = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    function addDemo(name, price) {
+      demoCart.push({ name, price });
+      toastMsg(`${name} ditambahkan (${rp(price)})`);
+      updateCartViews();
+    }
+
+    function updateCartViews() {
+      const total = demoCart.reduce((s, i) => s + i.price, 0);
+      const count = demoCart.length;
+      document.getElementById('c2CartCount').textContent = count;
+      document.getElementById('c2CartTotal').textContent = rp(total);
+      document.getElementById('c3Total').textContent = rp(total);
+      document.getElementById('c3SlipItems').innerHTML = count
+        ? demoCart.map((i) => `<div style="display:flex;justify-content:space-between;margin:4px 0;"><span>1× ${i.name.split(' ').slice(0,2).join(' ')}</span><span>${rp(i.price)}</span></div>`).join('')
+        : 'Klik baris menu untuk menambah pesanan.';
+      document.getElementById('c9Total').textContent = rp(total);
+      document.getElementById('c9Items').innerHTML = count
+        ? demoCart.map((i) => `<div style="display:flex;justify-content:space-between;padding:4px 0;color:#eceae4;"><span>1× ${i.name}</span><span class="tabular">${rp(i.price)}</span></div>`).join('')
+        : 'Tambahkan menu di sebelah kiri.';
+      if (count) {
+        document.getElementById('c10ReceiptBody').innerHTML = demoCart.map((i) => `1× ${i.name}`).join('<br/>');
+        document.getElementById('c10Total').textContent = rp(total);
+      }
+    }
+
+    function flyToCart(btn, targetId, name, price) {
+      const from = btn.getBoundingClientRect();
+      const to = document.getElementById(targetId).getBoundingClientRect();
+      const dot = document.createElement('div');
+      dot.className = 'fly-dot';
+      dot.style.left = from.left + from.width / 2 + 'px';
+      dot.style.top = from.top + from.height / 2 + 'px';
+      document.body.appendChild(dot);
+
+      const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+      const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+      const anim = dot.animate([
+        { transform: 'translate(-50%,-50%) scale(1)' },
+        { transform: `translate(calc(-50% + ${dx * 0.45}px), calc(-50% + ${dy * 0.45 - 90}px)) scale(1.25)` },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.4)`, opacity: 0.2 },
+      ], { duration: 540, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      anim.onfinish = () => {
+        dot.remove();
+        addDemo(name, price);
+        const cb = document.getElementById(targetId);
+        cb.classList.remove('bump');
+        void cb.offsetWidth;
+        cb.classList.add('bump');
+      };
+    }
+
+    /* Concept Switcher */
+    function switchConcept(id, useWipe = true) {
+      const target = Math.max(1, Math.min(10, id));
+      if (target === currentId && document.querySelector(`.concept-view[data-id="${target}"].active`)) return;
+      const run = () => {
+        currentId = target;
+        document.querySelectorAll('.concept-view').forEach((el) => el.classList.toggle('active', Number(el.dataset.id) === target));
+        document.querySelectorAll('.dock-num').forEach((el) => el.classList.toggle('active', Number(el.dataset.id) === target));
+        const info = CONCEPTS[target - 1];
+        document.getElementById('metaNum').textContent = String(target).padStart(2, '0');
+        document.getElementById('metaName').textContent = info.name;
+        document.getElementById('overviewModal').classList.remove('open');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      };
+      if (useWipe) {
+        const w = document.getElementById('wipe');
+        w.style.background = target % 2 === 0 ? '#161412' : '#5c3d2e';
+        w.classList.remove('run');
+        void w.offsetWidth;
+        w.classList.add('run');
+        setTimeout(run, 270);
+      } else {
+        run();
+      }
+    }
+
+    // Build dock & overview
+    const dockNums = document.getElementById('dockNums');
+    const overviewGrid = document.getElementById('overviewGrid');
+    CONCEPTS.forEach((c) => {
+      const b = document.createElement('button');
+      b.className = 'dock-btn dock-num' + (c.id === 1 ? ' active' : '');
+      b.dataset.id = c.id;
+      b.textContent = String(c.id).padStart(2, '0');
+      b.title = c.name;
+      b.onclick = () => switchConcept(c.id);
+      dockNums.appendChild(b);
+
+      const oc = document.createElement('button');
+      oc.className = 'overview-card';
+      oc.innerHTML = `<div class="overview-swatch" style="background:${c.swatch};color:${c.ink}"><span>${String(c.id).padStart(2,'0')}</span><span>${c.tag}</span></div><h3>${c.name}</h3><p>${c.desc}</p>`;
+      oc.onclick = () => switchConcept(c.id);
+      overviewGrid.appendChild(oc);
+    });
+
+    document.getElementById('prevBtn').onclick = () => switchConcept(currentId === 1 ? 10 : currentId - 1);
+    document.getElementById('nextBtn').onclick = () => switchConcept(currentId === 10 ? 1 : currentId + 1);
+    document.getElementById('overviewBtn').onclick = () => document.getElementById('overviewModal').classList.add('open');
+    document.getElementById('closeOverview').onclick = () => document.getElementById('overviewModal').classList.remove('open');
+    document.getElementById('pickHintBtn').onclick = () => {
+      const info = CONCEPTS[currentId - 1];
+      toastMsg(`Ketik "${info.id}" atau "${info.name}" di chat untuk diterapkan!`);
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') switchConcept(currentId === 10 ? 1 : currentId + 1);
+      if (e.key === 'ArrowLeft') switchConcept(currentId === 1 ? 10 : currentId - 1);
+      if (e.key === 'Escape') document.getElementById('overviewModal').classList.remove('open');
+      if (e.key === '/' && currentId === 9) { e.preventDefault(); document.getElementById('c9Search').focus(); }
+    });
+
+    /* ===== Concept 01 wiring ===== */
+    let c1Idx = 0;
+    document.getElementById('c1Rail').innerHTML = DISHES.map((d) => `
+      <div class="c1-card">
+        <img src="${d.img}" alt="${d.name}" />
+        <div class="c1-card-body">
+          <div style="font-size:11px;color:#c9a24b;">${d.region}</div>
+          <h3>${d.name}</h3>
+          <div class="c1-card-foot">
+            <span class="tabular" style="font-weight:600;">${rp(d.price)}</span>
+            <button class="c1-btn" style="padding:6px 14px;font-size:12px;" onclick="addDemo('${d.name}',${d.price})">+ Pesan</button>
+          </div>
+        </div>
+      </div>`).join('');
+    document.getElementById('c1OrderBtn').onclick = () => {
+      const d = DISHES[c1Idx];
+      addDemo(d.name, d.price);
+    };
+    document.getElementById('c1NextDish').onclick = () => {
+      c1Idx = (c1Idx + 1) % DISHES.length;
+      const d = DISHES[c1Idx];
+      document.getElementById('c1HeroTitle').innerHTML = d.name.replace(' ', '<br/>');
+      document.getElementById('c1HeroImg').src = d.img;
+      document.getElementById('c1HeroPrice').textContent = rp(d.price);
+      document.getElementById('c1HeroRegion').textContent = d.region;
+      document.getElementById('c1OrderBtn').textContent = `Pesan · ${rp(d.price)}`;
+      document.querySelector('.c1-hero p').textContent = d.desc;
+    };
+    document.getElementById('c1OpenDrawer').onclick = () => document.getElementById('c1Drawer').classList.add('open');
+    document.getElementById('c1CloseDrawer').onclick = () => document.getElementById('c1Drawer').classList.remove('open');
+    const c1Dial = document.getElementById('c1Dial');
+    [1,2,3,4,5,6,7,8].forEach((n) => {
+      const b = document.createElement('button');
+      b.textContent = n;
+      if (n === 5) b.classList.add('on');
+      b.onclick = () => {
+        c1Dial.querySelectorAll('button').forEach((x) => x.classList.remove('on'));
+        b.classList.add('on');
+        document.getElementById('c1Table').textContent = n;
+        toastMsg(`Meja ${n} dipilih`);
+      };
+      c1Dial.appendChild(b);
+    });
+
+    /* ===== Concept 02 wiring ===== */
+    function setC2Slide(idx) {
+      document.getElementById('c2Track').style.transform = `translateX(-${idx * 100}%)`;
+      document.querySelectorAll('.c2-step').forEach((b) => b.classList.toggle('on', Number(b.dataset.c2slide) === idx));
+    }
+    document.querySelectorAll('.c2-step').forEach((b) => { b.onclick = () => setC2Slide(Number(b.dataset.c2slide)); });
+
+    /* ===== Concept 03 wiring (Broadsheet + cursor photo) ===== */
+    const c3Prev = document.getElementById('c3Preview');
+    const c3PrevImg = document.getElementById('c3PreviewImg');
+    document.getElementById('c3List').innerHTML = DISHES.map((d, i) => `
+      <div class="c3-row" data-img="${d.img}" onclick="addDemo('${d.name}',${d.price})">
+        <span class="c3-num">0${i + 1}</span>
+        <div><h3>${d.name}</h3><p>${d.desc}</p></div>
+        <span class="c3-price tabular">${rp(d.price)}</span>
+      </div>`).join('');
+    document.querySelectorAll('.c3-row').forEach((row) => {
+      row.addEventListener('pointerenter', () => { c3PrevImg.src = row.dataset.img; c3Prev.classList.add('show'); });
+      row.addEventListener('pointerleave', () => c3Prev.classList.remove('show'));
+      row.addEventListener('pointermove', (e) => {
+        const x = Math.min(window.innerWidth - 130, Math.max(130, e.clientX + 90));
+        const y = Math.min(window.innerHeight - 110, Math.max(90, e.clientY - 20));
+        c3Prev.style.left = x + 'px';
+        c3Prev.style.top = y + 'px';
+      });
+    });
+
+    /* ===== Concept 04 wiring (Hairline Isometric Floor Plan) ===== */
+    const c4Svg = document.getElementById('c4Svg');
+    let selectedIso = 4;
+    const isoNodes = [];
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 4; c++) {
+        const id = r * 4 + c + 1;
+        const cx = 170 + c * 105 - r * 72;
+        const cy = 130 + c * 42 + r * 95;
+        isoNodes.push({ id, cx, cy });
+      }
+    }
+    const isoPath = (cx, cy, lift = 0) => `M${cx} ${cy - 22 - lift} L${cx + 42} ${cy - lift} L${cx} ${cy + 22 - lift} L${cx - 42} ${cy - lift} Z`;
+    const isoInner = (cx, cy, lift = 0) => `M${cx} ${cy - 14 - lift} L${cx + 28} ${cy - lift} L${cx} ${cy + 14 - lift} L${cx - 28} ${cy - lift} Z`;
+    isoNodes.forEach((n, idx) => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'iso-table' + (n.id === 5 ? ' active' : ''));
+      g.dataset.idx = idx;
+      g.innerHTML = `
+        <path class="seat" d="${isoPath(n.cx, n.cy + 14, 0)}" />
+        <path class="sil" d="${isoPath(n.cx, n.cy, 0)}" />
+        <path class="crease" d="${isoInner(n.cx, n.cy, 0)}" />
+      `;
+      g.addEventListener('pointerenter', () => {
+        isoNodes.forEach((other, j) => {
+          const el = c4Svg.children[j];
+          const dist = Math.abs(idx - j);
+          const lift = Math.max(0, 12 - dist * 4);
+          el.style.transitionDelay = (dist * 45) + 'ms';
+          el.style.transform = `translateY(-${lift}px)`;
+        });
+        document.getElementById('c4Readout').textContent = `meja 0${n.id} · ${n.id === 5 ? 'dipilih' : 'tersedia'}`;
+      });
+      g.addEventListener('pointerleave', () => {
+        isoNodes.forEach((_, j) => {
+          const el = c4Svg.children[j];
+          el.style.transitionDelay = '0ms';
+          el.style.transform = 'translateY(0px)';
+        });
+        document.getElementById('c4Readout').textContent = `rest · meja 0${selectedIso + 1}`;
+      });
+      g.addEventListener('click', () => {
+        selectedIso = idx;
+        [...c4Svg.children].forEach((el, j) => el.classList.toggle('active', j === idx));
+        document.getElementById('c4SelectedTable').textContent = `Meja 0${n.id}`;
+        toastMsg(`Meja 0${n.id} dipilih di denah isometrik`);
+      });
+      c4Svg.appendChild(g);
+    });
+    document.getElementById('c4Menu').innerHTML = DISHES.map((d, i) => `
+      <div class="c4-item" onclick="addDemo('${d.name}',${d.price})">
+        <div>
+          <div class="c4-mono">0${i + 1} · ${d.region}</div>
+          <div style="font-weight:600;margin-top:2px;">${d.name}</div>
+        </div>
+        <span class="c4-mono" style="color:#1f1d1a;font-weight:600;">${rp(d.price)}</span>
+      </div>`).join('');
+
+    /* ===== Concept 05 wiring (Sliding Capsule Pill) ===== */
+    function renderC5(cat = 'all') {
+      const list = cat === 'all' ? DISHES : DISHES.filter((d) => d.cat === cat);
+      document.getElementById('c5Grid').innerHTML = list.map((d) => `
+        <div class="c5-card">
+          <img src="${d.img}" alt="${d.name}" />
+          <div style="padding:12px 4px 4px;">
+            <div style="font-size:12px;color:var(--muted);">${d.region}</div>
+            <div style="font-weight:600;font-size:17px;margin-top:2px;">${d.name}</div>
+            <div class="tabular" style="font-size:14px;font-weight:600;color:var(--accent);margin-top:4px;">${rp(d.price)}</div>
+            <button class="c5-press" onclick="addDemo('${d.name}',${d.price})">Tambah ke Keranjang</button>
+          </div>
+        </div>`).join('');
+    }
+    function moveC5Pill(btn) {
+      const pill = document.getElementById('c5Pill');
+      pill.style.width = btn.offsetWidth + 'px';
+      pill.style.transform = `translateX(${btn.offsetLeft - 5}px)`;
+    }
+    document.querySelectorAll('.c5-tab').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.c5-tab').forEach((x) => x.classList.remove('on'));
+        btn.classList.add('on');
+        moveC5Pill(btn);
+        renderC5(btn.dataset.c5cat);
+      };
+    });
+    renderC5();
+    setTimeout(() => moveC5Pill(document.querySelector('.c5-tab.on')), 50);
+
+    /* ===== Concept 06 wiring (Swiss Poster Color Fields) ===== */
+    document.querySelectorAll('.c6-field-btns button').forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll('.c6-field-btns button').forEach((x) => x.classList.remove('on'));
+        b.classList.add('on');
+        document.getElementById('c6Hero').style.background = b.dataset.field;
+        document.getElementById('c6HeroImg').src = b.dataset.img;
+        document.getElementById('c6Title').innerHTML = b.dataset.title.replace('\n', '<br/>');
+      };
+    });
+    document.getElementById('c6Grid').innerHTML = DISHES.map((d) => `
+      <div class="c6-cell">
+        <img src="${d.img}" alt="${d.name}" />
+        <div style="font-family:'Big Shoulders Display',sans-serif;font-size:28px;font-weight:800;line-height:0.95;">${d.name}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
+          <span class="tabular" style="font-weight:700;">${rp(d.price)}</span>
+          <button style="border:2px solid currentColor;background:transparent;color:inherit;padding:5px 12px;font-weight:700;" onclick="addDemo('${d.name}',${d.price})">+</button>
+        </div>
+      </div>`).join('');
+
+    /* ===== Concept 07 wiring (Full-Screen Slides) ===== */
+    const c7Dots = document.getElementById('c7Dots');
+    for (let i = 0; i < 4; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'c7-dot' + (i === 0 ? ' on' : '');
+      dot.setAttribute('aria-label', `Slide ${i + 1}`);
+      dot.onclick = () => setC7(i);
+      c7Dots.appendChild(dot);
+    }
+    function setC7(idx) {
+      document.getElementById('c7Track').style.transform = `translateX(-${idx * 25}%)`;
+      [...c7Dots.children].forEach((d, j) => d.classList.toggle('on', j === idx));
+    }
+
+    /* ===== Concept 08 wiring (Atelier Minimal) ===== */
+    document.getElementById('c8Grid').innerHTML = DISHES.map((d) => `
+      <article class="c8-frame" onclick="addDemo('${d.name}',${d.price})">
+        <div class="c8-mat"><img src="${d.img}" alt="${d.name}" /></div>
+        <div class="c8-meta">
+          <h3>${d.name}</h3>
+          <span class="tabular">${rp(d.price)}</span>
+        </div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px;">${d.region}</div>
+      </article>`).join('');
+
+    /* ===== Concept 09 wiring (Terminal KDS) ===== */
+    const kdsSteps = ['MENUNGGU ACC', 'DITERIMA', 'DIMASAK', 'DISAJIKAN', 'SELESAI'];
+    let kdsIdx = 0;
+    function renderC9(q = '') {
+      const filtered = DISHES.filter((d) => d.name.toLowerCase().includes(q.toLowerCase()));
+      document.getElementById('c9Rows').innerHTML = filtered.map((d) => `
+        <div class="c9-row">
+          <img src="${d.img}" alt="${d.name}" />
+          <div>
+            <div style="font-weight:600;font-size:14px;">${d.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${d.region}</div>
+          </div>
+          <span class="tabular" style="font-family:'IBM Plex Mono',monospace;font-size:13px;">${rp(d.price)}</span>
+          <button style="border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;border-radius:6px;padding:6px 10px;font-size:12px;" onclick="addDemo('${d.name}',${d.price})">Add</button>
+        </div>`).join('');
+    }
+    document.getElementById('c9Search').addEventListener('input', (e) => renderC9(e.target.value));
+    document.getElementById('c9AdvanceBtn').onclick = () => {
+      kdsIdx = (kdsIdx + 1) % kdsSteps.length;
+      const badge = document.getElementById('c9StatusBadge');
+      badge.textContent = kdsSteps[kdsIdx];
+      badge.style.color = kdsIdx === 0 ? '#e69f24' : '#3ec97d';
+      toastMsg(`Status KDS → ${kdsSteps[kdsIdx]}`);
+    };
+    renderC9();
+
+    /* ===== Concept 10 wiring (Riffle 3D Card Stack + Thermal Receipt) ===== */
+    const c10Deck = document.getElementById('c10Deck');
+    let c10Active = 1;
+    function layoutC10(spread = false) {
+      [...c10Deck.children].forEach((card, i) => {
+        const diff = i - c10Active;
+        const rot = diff * (spread ? 13 : 8);
+        const tx = diff * (spread ? 115 : 68);
+        const ty = Math.abs(diff) * (spread ? 18 : 14);
+        const sc = diff === 0 ? 1.04 : 0.9 - Math.abs(diff) * 0.05;
+        card.style.zIndex = 20 - Math.abs(diff);
+        card.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${sc})`;
+      });
+    }
+    DISHES.forEach((d, i) => {
+      const card = document.createElement('div');
+      card.className = 'c10-card';
+      card.innerHTML = `
+        <img src="${d.img}" alt="${d.name}" />
+        <div class="c10-card-body">
+          <div style="font-size:11px;color:#c0392b;font-weight:700;">${d.region}</div>
+          <h3>${d.name}</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <span class="tabular" style="font-weight:700;">${rp(d.price)}</span>
+            <button style="border:none;background:#2c1d16;color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;" onclick="event.stopPropagation();addDemo('${d.name}',${d.price});reprintReceipt()">+ Struk</button>
+          </div>
+        </div>`;
+      card.onclick = () => { c10Active = i; layoutC10(true); };
+      c10Deck.appendChild(card);
+    });
+    c10Deck.addEventListener('pointerenter', () => layoutC10(true));
+    c10Deck.addEventListener('pointerleave', () => layoutC10(false));
+    layoutC10(false);
+
+    function reprintReceipt() {
+      const r = document.getElementById('c10Receipt');
+      r.classList.remove('printed');
+      void r.offsetWidth;
+      r.classList.add('printed');
+    }
+  </script>
+</body>
+</html>
