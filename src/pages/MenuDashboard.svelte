@@ -247,13 +247,13 @@
       </div>
     {/if}
   </section>
-
-  {#if selectedItem}
-    <DetailModal
-      item={selectedItem}
-      {addons}
-      onClose={() => (selectedItem = null)}
-      onAdd={handleModalAdd}
-    />
-  {/if}
 </div>
+
+{#if selectedItem}
+  <DetailModal
+    item={selectedItem}
+    {addons}
+    onClose={() => (selectedItem = null)}
+    onAdd={handleModalAdd}
+  />
+{/if}

@@ -25,7 +25,7 @@
   <button
     type="button"
     onclick={() => onOpenDetail(item)}
-    class="relative aspect-[4/3] w-full cursor-pointer overflow-hidden text-left"
+    class="relative aspect-[4/3] w-full shrink-0 cursor-pointer overflow-hidden text-left"
   >
     <DishVisual slug={item.slug} category={item.category} name={item.name} />
 

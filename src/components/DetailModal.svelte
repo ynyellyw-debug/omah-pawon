@@ -75,7 +75,7 @@
 
 <div
   transition:fade={{ duration: 180 }}
-  class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+  class="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-sm"
   role="dialog"
   aria-modal="true"
   aria-label={item.name}
@@ -89,7 +89,7 @@
 
   <div
     transition:scale={{ start: 0.94, duration: 240 }}
-    class="surface-card relative z-10 grid max-h-[90vh] w-full max-w-[940px] grid-cols-1 overflow-y-auto shadow-[0_32px_70px_-20px_rgba(0,0,0,0.85)] md:grid-cols-[0.95fr_1.15fr]"
+    class="surface-card relative z-10 flex max-h-[90dvh] w-full max-w-[940px] flex-col overflow-y-auto shadow-[0_32px_70px_-20px_rgba(0,0,0,0.85)] md:grid md:grid-cols-[0.95fr_1.15fr]"
   >
     <button
       type="button"
@@ -100,8 +100,8 @@
       <Icon name="x" class="h-4 w-4" />
     </button>
 
-    <div class="flex flex-col gap-4 border-b border-[var(--color-line)] bg-[var(--color-bg-deep)] p-5 md:border-b-0 md:border-r">
-      <div class="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--color-line)]">
+    <div class="flex shrink-0 flex-col gap-4 border-b border-[var(--color-line)] bg-[var(--color-bg-deep)] p-4 sm:p-5 md:shrink md:border-b-0 md:border-r">
+      <div class="group relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-2xl border border-[var(--color-line)]">
         <DishVisual slug={item.slug} category={item.category} name={item.name} eager />
         {#if item.badge}
           <span
@@ -175,19 +175,19 @@
               <button
                 type="button"
                 onclick={() => toggleAddon(addon.slug)}
-                class="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-sm transition-colors hover:bg-white/[0.03]"
+                class="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left text-sm transition-colors hover:bg-white/[0.03]"
               >
-                <span class="flex items-center gap-3 text-[var(--color-ink)]">
+                <span class="flex min-w-0 items-center gap-3 text-[var(--color-ink)]">
                   <span
-                    class="inline-flex h-4 w-4 items-center justify-center rounded border transition-colors {checked
+                    class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors {checked
                       ? 'border-[var(--color-gold)] bg-[var(--color-gold)] text-[#14100E]'
                       : 'border-[var(--color-ink-dim)]'}"
                   >
                     {#if checked}<Icon name="check" class="h-3 w-3" />{/if}
                   </span>
-                  {addon.name}
+                  <span class="leading-snug">{addon.name}</span>
                 </span>
-                <span class="tabular text-xs font-medium text-[var(--color-gold)]">
+                <span class="tabular shrink-0 whitespace-nowrap text-xs font-medium text-[var(--color-gold)]">
                   + {formatRupiah(addon.price)}
                 </span>
               </button>
