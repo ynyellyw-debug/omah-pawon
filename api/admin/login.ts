@@ -15,7 +15,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const body = await readJsonBody(req);
     const pin = String(body.pin ?? '');
     if (!verifyAdminPin(pin)) {
-      sendJson(res, 401, { error: 'PIN admin tidak sesuai.' });
+      sendJson(res, 401, { error: 'Password admin tidak sesuai.' });
       return;
     }
     const token = await createAdminSession();

@@ -181,22 +181,21 @@
         Admin Omah Pawon
       </h1>
       <p class="mt-1.5 text-sm text-[var(--color-ink-muted)]">
-        Masukkan PIN untuk verifikasi pembayaran dan mengelola antrean dapur.
+        Masukkan password untuk verifikasi pembayaran dan mengelola antrean dapur.
       </p>
 
       <form onsubmit={handleLogin} class="mt-6 flex flex-col gap-4">
         <div class="flex flex-col gap-1.5">
-          <label for="admin-pin" class="text-xs font-medium text-[var(--color-ink-muted)]">
-            PIN admin
+          <label for="admin-password" class="text-xs font-medium text-[var(--color-ink-muted)]">
+            Password admin
           </label>
           <input
-            id="admin-pin"
+            id="admin-password"
             type="password"
-            inputmode="numeric"
             autocomplete="current-password"
             bind:value={pinInput}
-            placeholder="••••••"
-            class="input-field font-mono text-center text-xl tracking-[0.35em] {loginError ? 'is-error' : ''}"
+            placeholder="Masukkan password admin"
+            class="input-field {loginError ? 'is-error' : ''}"
           />
           {#if loginError}
             <p class="text-xs font-medium text-[#F6B4AC]">{loginError}</p>
