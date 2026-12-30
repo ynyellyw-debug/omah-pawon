@@ -120,6 +120,12 @@ async function createDriver(): Promise<{ driver: SqlDriver; url: string }> {
       'DATABASE_URL belum dikonfigurasi di Vercel Environment Variables.'
     );
   }
+  if (rawUrl && /^https?:\/\//i.test(rawUrl)) {
+    throw new DomainError(
+      500,
+      'Format DATABASE_URL salah: harus diawali postgresql:// (Transaction pooler port 6543), bukan https://.'
+    );
+  }
   const url = rawUrl || 'file:./data/omah_pawon.db';
 
   if (url.startsWith('postgres://') || url.startsWith('postgresql://')) {

@@ -82,5 +82,17 @@ export function handleApiError(res: ApiResponse, err: unknown): void {
     return;
   }
   console.error('[Omah Pawon API Error]', err);
-  sendJson(res, 500, { error: 'Terjadi kesalahan pada server.' });
+  const code = (err as { code?: string })?.code;
+  const safeCode = code && /^[A-Z0-9_]+$/.test(code) ? code : null;
+  let hint = 'Terjadi kesalahan pada server.';
+  if (safeCode === '28P01') {
+    hint = 'Password DATABASE_URL Supabase salah (cek karakter khusus / URL encode).';
+  } else if (safeCode === 'ENOTFOUND' || safeCode === 'ENETUNREACH' || safeCode === 'ECONNREFUSED') {
+    hint = `Gagal terhubung ke database (${safeCode}). Pastikan memakai Supabase Transaction pooler port 6543.`;
+  } else if (safeCode === '42P01') {
+    hint = 'Tabel database belum ada. Jalankan supabase/schema.sql di SQL Editor Supabase.';
+  } else if (safeCode) {
+    hint = `Kesalahan database (${safeCode}).`;
+  }
+  sendJson(res, 500, { error: hint });
 }
