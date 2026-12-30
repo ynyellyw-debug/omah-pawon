@@ -140,7 +140,7 @@
             onOpenDetail={(dish) => (selectedItem = dish)}
             onQuickAdd={(dish) => store.addItem(dish)}
           />
-        {:else}
+        {:else if loading}
           <div class="mx-auto h-[380px] max-w-[300px] animate-pulse rounded-[22px] bg-[var(--color-surface)]"></div>
         {/if}
       </div>

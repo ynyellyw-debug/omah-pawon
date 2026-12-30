@@ -91,6 +91,29 @@ export function handleApiError(res: ApiResponse, err: unknown): void {
     hint = `Gagal terhubung ke database (${safeCode}). Pastikan memakai Supabase Transaction pooler port 6543.`;
   } else if (safeCode === '42P01') {
     hint = 'Tabel database belum ada. Jalankan supabase/schema.sql di SQL Editor Supabase.';
+  } else if (safeCode === 'XX000') {
+    const rawMsg = err instanceof Error ? err.message : '';
+    if (/tenant or user not found/i.test(rawMsg)) {
+      hint =
+        'Host atau username DATABASE_URL tidak cocok (XX000). Copy ulang persis dari Supabase → Connect → Transaction pooler (port 6543).';
+    } else if (/circuit breaker/i.test(rawMsg)) {
+      hint =
+        'Supabase menahan koneksi sementara karena percobaan login salah sebelumnya (XX000). Tunggu 1 menit lalu Muat Ulang.';
+    } else if (/password authentication failed/i.test(rawMsg)) {
+      hint = 'Password DATABASE_URL Supabase salah (XX000).';
+    } else if (/maxclients|too many|pool/i.test(rawMsg)) {
+      hint = 'Koneksi pooler Supabase sedang penuh (XX000). Coba Muat Ulang sebentar lagi.';
+    } else if (/prepared statement/i.test(rawMsg)) {
+      hint = 'Konflik prepared statement di pooler Supabase (XX000).';
+    } else if (/ssl|tls/i.test(rawMsg)) {
+      hint = 'Masalah koneksi SSL ke database Supabase (XX000).';
+    } else if (/timeout|timed out/i.test(rawMsg)) {
+      hint = 'Koneksi ke database Supabase timeout (XX000).';
+    } else if (/shutdown|terminat|paused/i.test(rawMsg)) {
+      hint = 'Database Supabase sedang dijeda atau restart (XX000).';
+    } else {
+      hint = 'Kesalahan database (XX000). Cek detail lengkap di Vercel → Logs.';
+    }
   } else if (safeCode) {
     hint = `Kesalahan database (${safeCode}).`;
   }
