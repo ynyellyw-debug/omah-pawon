@@ -111,7 +111,7 @@
           Hidangan Nusantara<br />di Meja Anda
         </h1>
         <p class="mt-4 max-w-lg text-base leading-relaxed text-[var(--color-ink-muted)]">
-          Arahkan kursor ke tumpukan kartu untuk mengipas sajian unggulan, atau cari menu langsung di bawah ini.
+          Geser tumpukan kartu ke kiri atau kanan untuk menjelajahi sajian unggulan, atau cari menu langsung di bawah ini.
         </p>
 
         <form
@@ -162,7 +162,7 @@
         <button
           type="button"
           onclick={scrollToCatalog}
-          class="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-[var(--color-gold-light)] transition-colors hover:text-[var(--color-ink)]"
+          class="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-[var(--color-gold-light)] transition-colors hover:text-[var(--color-ink)]"
         >
           Lihat semua 20 menu
           <Icon name="arrow-right" class="h-4 w-4" />

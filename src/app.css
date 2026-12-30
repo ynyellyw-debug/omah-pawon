@@ -18,6 +18,9 @@
   --color-gold-soft: rgba(209, 151, 64, 0.16);
   --color-success: #2EA063;
   --color-success-soft: rgba(46, 160, 99, 0.16);
+  --color-error: #F25C66;
+  --color-error-soft: rgba(242, 92, 102, 0.16);
+  --color-error-text: #FCA5AB;
   --color-paper: #FAF5EB;
   --color-paper-ink: #241914;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -140,6 +143,14 @@ textarea:focus-visible {
   transform: scale(0.97);
 }
 
+.btn-secondary:disabled {
+  border-color: var(--color-line);
+  background-color: transparent;
+  color: var(--color-ink-dim);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 .btn-gold {
   display: inline-flex;
   align-items: center;
@@ -166,6 +177,13 @@ textarea:focus-visible {
   transform: scale(0.97);
 }
 
+.btn-gold:disabled {
+  border-color: transparent;
+  background-color: rgba(243, 236, 225, 0.14);
+  color: var(--color-ink-dim);
+  cursor: not-allowed;
+}
+
 .input-field {
   width: 100%;
   border-radius: 0.85rem;
@@ -188,8 +206,8 @@ textarea:focus-visible {
 }
 
 .input-field.is-error {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(224, 79, 62, 0.18);
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px var(--color-error-soft);
 }
 
 /* Curtain wipe on page switches */

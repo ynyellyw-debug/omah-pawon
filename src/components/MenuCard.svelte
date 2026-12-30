@@ -31,14 +31,14 @@
 
     {#if item.badge}
       <span
-        class="absolute left-3 top-3 rounded-full border border-[var(--color-line-strong)] bg-[#14100E]/90 px-2.5 py-1 text-[11px] font-medium text-[var(--color-gold-light)]"
+        class="absolute left-3 top-3 rounded-full border border-[var(--color-line-strong)] bg-[#14100E]/90 px-3 py-1 text-[11px] font-medium text-[var(--color-gold-light)]"
       >
         {item.badge}
       </span>
     {/if}
 
     <span
-      class="tabular absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#14100E]/90 px-2.5 py-0.5 text-[11px] font-medium text-[var(--color-ink)]"
+      class="tabular absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#14100E]/90 px-3 py-1 text-[11px] font-medium text-[var(--color-ink)]"
     >
       <Icon name="star" class="h-3 w-3 text-[var(--color-gold)]" />
       {item.rating.toFixed(1)}
@@ -69,7 +69,7 @@
       <button
         type="button"
         onclick={handleAdd}
-        class="btn-secondary !border-[var(--color-line-strong)] !px-3.5 !py-1.5 !text-xs hover:!border-[var(--color-accent)] hover:!bg-[var(--color-accent)] hover:!text-white"
+        class="btn-secondary !border-[var(--color-line-strong)] !px-4 !py-2 !text-xs hover:!border-[var(--color-accent)] hover:!bg-[var(--color-accent)] hover:!text-white"
       >
         <Icon name="plus" class="h-3.5 w-3.5" />
         Pesan

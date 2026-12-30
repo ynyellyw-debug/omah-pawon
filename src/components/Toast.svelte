@@ -10,9 +10,9 @@
       transition:fly={{ y: 18, duration: 220 }}
       role="status"
       aria-live="polite"
-      class="pointer-events-auto flex items-center gap-2.5 rounded-full border px-5 py-2.5 text-sm font-medium shadow-xl {store.toast.tone === 'success'
+      class="pointer-events-auto flex items-center gap-3 rounded-full border px-5 py-3 text-sm font-medium shadow-xl {store.toast.tone === 'success'
         ? 'border-[var(--color-success)]/45 bg-[#12261B] text-[#A7E6C1]'
-        : 'border-[var(--color-accent)]/45 bg-[#2A1412] text-[#F6B4AC]'}"
+        : 'border-[var(--color-error)]/45 bg-[#2A1416] text-[var(--color-error-text)]'}"
     >
       <Icon name={store.toast.tone === 'success' ? 'check' : 'x'} class="h-4 w-4" />
       <span>{store.toast.message}</span>

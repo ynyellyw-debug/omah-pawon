@@ -156,7 +156,7 @@
             <button
               type="button"
               onclick={() => (spiceOrTemp = opt)}
-              class="cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors {spiceOrTemp === opt
+              class="cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-colors {spiceOrTemp === opt
                 ? 'border-[var(--color-gold)] bg-[var(--color-gold)] text-[#14100E]'
                 : 'border-[var(--color-line)] bg-[var(--color-bg-deep)] text-[var(--color-ink-muted)] hover:border-[var(--color-line-strong)] hover:text-[var(--color-ink)]'}"
             >
@@ -196,7 +196,7 @@
         </div>
       {/if}
 
-      <div class="flex flex-col gap-1.5">
+      <div class="flex flex-col gap-2">
         <label for="detail-note" class="text-sm font-medium text-[var(--color-ink)]">
           Catatan untuk dapur
         </label>

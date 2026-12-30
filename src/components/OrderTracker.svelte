@@ -48,7 +48,7 @@
             ? 'border-[var(--color-success)]/45 bg-[var(--color-success-soft)]'
             : 'border-[var(--color-line)] bg-white/[0.02]'}"
       >
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-2">
           {#if isDone}
             <Icon name="check" class="h-3.5 w-3.5 text-[#7DE0A6]" />
           {:else}

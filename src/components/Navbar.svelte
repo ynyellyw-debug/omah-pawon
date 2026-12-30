@@ -96,7 +96,7 @@
       </nav>
     {/if}
 
-    <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
       <button
         type="button"
         onclick={onToggleSnow}
@@ -113,7 +113,7 @@
         <button
           type="button"
           onclick={onOpenTableDrawer}
-          class="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-light)] sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm"
+          class="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-light)] sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
         >
           <Icon name="table" class="h-3.5 w-3.5 text-[var(--color-gold)]" />
           <span class="sm:hidden">{mobileBadgeLabel}</span>
@@ -124,7 +124,7 @@
           id="nav-cart-cta"
           type="button"
           onclick={() => onNavigate('/keranjang')}
-          class="btn-primary !gap-1.5 !px-2.5 !py-1.5 sm:!gap-2 sm:!px-4 sm:!py-2"
+          class="btn-primary !gap-2 !px-3 !py-2 sm:!px-4"
         >
           <Icon name="cart" class="h-4 w-4" />
           <span class="hidden sm:inline">Keranjang</span>

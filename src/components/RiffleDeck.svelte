@@ -134,7 +134,7 @@
           <DishVisual slug={dish.slug} category={dish.category} name={dish.name} eager />
           {#if dish.badge}
             <span
-              class="absolute left-3 top-3 rounded-full bg-[#14100E]/85 px-2.5 py-1 text-[11px] font-medium text-[var(--color-gold-light)] backdrop-blur-sm"
+              class="absolute left-3 top-3 rounded-full bg-[#14100E]/85 px-3 py-1 text-[11px] font-medium text-[var(--color-gold-light)] backdrop-blur-sm"
             >
               {dish.badge}
             </span>
@@ -160,7 +160,7 @@
                 flyToCart(e.currentTarget as HTMLElement);
                 onQuickAdd(dish);
               }}
-              class="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[var(--color-accent)] px-3 py-1.5 text-[11px] font-semibold text-white transition-transform duration-150 hover:bg-[var(--color-accent-hover)] active:scale-95"
+              class="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[var(--color-accent)] px-3 py-2 text-[11px] font-semibold text-white transition-transform duration-150 hover:bg-[var(--color-accent-hover)] active:scale-95"
             >
               <Icon name="plus" class="h-3 w-3" />
               Pesan
@@ -181,7 +181,7 @@
       >
         <Icon name="arrow-left" class="h-4 w-4" />
       </button>
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center gap-2">
         {#each deckItems as _, idx}
           <button
             type="button"

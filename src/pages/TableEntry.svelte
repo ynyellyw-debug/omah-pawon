@@ -80,7 +80,7 @@
     </div>
 
     <div class="surface-card max-w-md p-5 sm:p-6">
-      <div class="grid grid-cols-3 gap-1.5 rounded-full border border-[var(--color-line)] bg-[var(--color-bg-deep)] p-1">
+      <div class="grid grid-cols-3 gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-bg-deep)] p-1">
         {#each [
           { id: 'dine_in', label: 'Meja' },
           { id: 'delivery', label: 'Antar' },
@@ -104,7 +104,7 @@
             <label for="entry-table" class="text-xs font-medium text-[var(--color-ink-muted)]">
               Nomor meja (1–99)
             </label>
-            <div class="flex gap-1.5">
+            <div class="flex gap-2">
               {#each [1, 2, 5, 8] as n}
                 <button
                   type="button"
@@ -127,7 +127,7 @@
             bind:value={tableInput}
             oninput={() => (errorMsg = '')}
             placeholder="5"
-            class="input-field tabular mt-2.5 text-center text-2xl font-semibold {errorMsg ? 'is-error' : ''}"
+            class="input-field tabular mt-3 text-center text-2xl font-semibold {errorMsg ? 'is-error' : ''}"
           />
           {#if errorMsg}
             <p class="mt-1.5 text-xs text-[var(--color-accent)]">{errorMsg}</p>

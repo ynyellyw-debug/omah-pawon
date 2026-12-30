@@ -33,6 +33,12 @@
   });
   let submitting = $state(false);
   let errorMsg = $state('');
+  let fieldErrors = $state<{
+    name?: string;
+    wa?: string;
+    table?: string;
+    addr?: string;
+  }>({});
 
   $effect(() => {
     void fetchMenu('all')
@@ -58,26 +64,29 @@
 
   async function handleConfirmPaid() {
     errorMsg = '';
+    fieldErrors = {};
     if (store.items.length === 0) {
       errorMsg = 'Keranjang Anda kosong.';
       return;
     }
 
+    const nextErrors: typeof fieldErrors = {};
     const parsedTable = Number(tableNumber);
     if (serviceType === 'dine_in' && (!Number.isInteger(parsedTable) || parsedTable < 1 || parsedTable > 99)) {
-      errorMsg = 'Masukkan nomor meja 1 sampai 99.';
-      return;
+      nextErrors.table = 'Masukkan nomor meja 1 sampai 99.';
     }
     if (customerName.trim().length < 2) {
-      errorMsg = 'Nama pemesan minimal 2 karakter.';
-      return;
+      nextErrors.name = 'Nama pemesan minimal 2 karakter.';
     }
     if (serviceType === 'delivery' && customerWa.replace(/\D/g, '').length < 8) {
-      errorMsg = 'Nomor WhatsApp wajib diisi untuk Pesan Antar.';
-      return;
+      nextErrors.wa = 'Nomor WhatsApp wajib diisi untuk Pesan Antar.';
     }
     if (serviceType === 'delivery' && locationNote.trim().length < 5) {
-      errorMsg = 'Alamat pengiriman wajib diisi lengkap.';
+      nextErrors.addr = 'Alamat pengiriman wajib diisi lengkap.';
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      fieldErrors = nextErrors;
+      errorMsg = 'Periksa kembali kolom bertanda merah.';
       return;
     }
 
@@ -113,7 +122,7 @@
   }
 </script>
 
-<section class="relative z-20 mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8">
+<section class="relative z-20 mx-auto max-w-[1320px] px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
   <button type="button" onclick={() => onNavigate('/keranjang')} class="btn-secondary !px-4 !py-2 !text-xs">
     <Icon name="arrow-left" class="h-3.5 w-3.5" />
     Kembali ke Keranjang
@@ -157,7 +166,7 @@
           </div>
 
           <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div class="flex flex-col gap-1.5">
+            <div class="flex flex-col gap-2">
               <label for="co-name" class="text-xs font-medium text-[var(--color-ink-muted)]">
                 Nama pemesan
               </label>
@@ -165,12 +174,17 @@
                 id="co-name"
                 type="text"
                 bind:value={customerName}
+                oninput={() => { fieldErrors.name = undefined; }}
+                aria-invalid={Boolean(fieldErrors.name)}
                 placeholder="Budi Santoso"
-                class="input-field"
+                class="input-field {fieldErrors.name ? 'is-error' : ''}"
               />
+              {#if fieldErrors.name}
+                <p class="text-xs font-medium text-[var(--color-error-text)]">{fieldErrors.name}</p>
+              {/if}
             </div>
 
-            <div class="flex flex-col gap-1.5">
+            <div class="flex flex-col gap-2">
               <label for="co-wa" class="text-xs font-medium text-[var(--color-ink-muted)]">
                 Nomor WhatsApp {serviceType === 'delivery' ? '(wajib)' : '(opsional)'}
               </label>
@@ -178,15 +192,20 @@
                 id="co-wa"
                 type="tel"
                 bind:value={customerWa}
+                oninput={() => { fieldErrors.wa = undefined; }}
+                aria-invalid={Boolean(fieldErrors.wa)}
                 placeholder="0812-3456-7890"
-                class="input-field"
+                class="input-field {fieldErrors.wa ? 'is-error' : ''}"
               />
+              {#if fieldErrors.wa}
+                <p class="text-xs font-medium text-[var(--color-error-text)]">{fieldErrors.wa}</p>
+              {/if}
             </div>
           </div>
 
           {#if serviceType === 'dine_in'}
-            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[140px_1fr]">
-              <div class="flex flex-col gap-1.5">
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[144px_1fr]">
+              <div class="flex flex-col gap-2">
                 <label for="co-table" class="text-xs font-medium text-[var(--color-ink-muted)]">
                   Nomor meja
                 </label>
@@ -196,10 +215,15 @@
                   min="1"
                   max="99"
                   bind:value={tableNumber}
-                  class="input-field tabular font-semibold"
+                  oninput={() => { fieldErrors.table = undefined; }}
+                  aria-invalid={Boolean(fieldErrors.table)}
+                  class="input-field tabular font-semibold {fieldErrors.table ? 'is-error' : ''}"
                 />
+                {#if fieldErrors.table}
+                  <p class="text-xs font-medium text-[var(--color-error-text)]">{fieldErrors.table}</p>
+                {/if}
               </div>
-              <div class="flex flex-col gap-1.5">
+              <div class="flex flex-col gap-2">
                 <label for="co-loc" class="text-xs font-medium text-[var(--color-ink-muted)]">
                   Keterangan area (opsional)
                 </label>
@@ -213,7 +237,7 @@
               </div>
             </div>
           {:else if serviceType === 'delivery'}
-            <div class="mt-4 flex flex-col gap-1.5">
+            <div class="mt-4 flex flex-col gap-2">
               <label for="co-addr" class="text-xs font-medium text-[var(--color-ink-muted)]">
                 Alamat lengkap pengiriman
               </label>
@@ -221,9 +245,14 @@
                 id="co-addr"
                 type="text"
                 bind:value={locationNote}
+                oninput={() => { fieldErrors.addr = undefined; }}
+                aria-invalid={Boolean(fieldErrors.addr)}
                 placeholder="Jl. Merdeka No. 10, RT 02/03"
-                class="input-field"
+                class="input-field {fieldErrors.addr ? 'is-error' : ''}"
               />
+              {#if fieldErrors.addr}
+                <p class="text-xs font-medium text-[var(--color-error-text)]">{fieldErrors.addr}</p>
+              {/if}
             </div>
           {/if}
         </div>
@@ -233,7 +262,7 @@
             2. Metode Pembayaran
           </h2>
 
-          <div class="mt-4 flex flex-col gap-2.5">
+          <div class="mt-4 flex flex-col gap-3">
             {#each [
               { id: 'qris', badge: 'Rekomendasi', desc: 'Scan QRIS lalu admin mengonfirmasi pembayaran Anda' },
               { id: 'ewallet', badge: 'Instan', desc: 'Transfer dari dompet digital ke nomor Omah Pawon' },
@@ -366,7 +395,7 @@
         </div>
 
         {#if errorMsg}
-          <div class="mt-4 rounded-xl border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-3.5 py-2.5 text-xs font-medium text-[#F6B4AC]">
+          <div class="mt-4 rounded-xl border border-[var(--color-error)]/40 bg-[var(--color-error-soft)] px-4 py-3 text-xs font-medium text-[var(--color-error-text)]">
             {errorMsg}
           </div>
         {/if}
@@ -375,7 +404,7 @@
           type="button"
           disabled={submitting || !quote}
           onclick={handleConfirmPaid}
-          class="btn-primary mt-5 w-full !py-3.5"
+          class="btn-primary mt-5 w-full !py-3"
         >
           <span class="tabular">
             {submitting

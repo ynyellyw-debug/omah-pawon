@@ -185,7 +185,7 @@
       </p>
 
       <form onsubmit={handleLogin} class="mt-6 flex flex-col gap-4">
-        <div class="flex flex-col gap-1.5">
+        <div class="flex flex-col gap-2">
           <label for="admin-password" class="text-xs font-medium text-[var(--color-ink-muted)]">
             Password admin
           </label>
@@ -198,7 +198,7 @@
             class="input-field {loginError ? 'is-error' : ''}"
           />
           {#if loginError}
-            <p class="text-xs font-medium text-[#F6B4AC]">{loginError}</p>
+            <p class="text-xs font-medium text-[var(--color-error-text)]">{loginError}</p>
           {/if}
         </div>
 
@@ -214,11 +214,11 @@
           Antrean Kasir &amp; Dapur
         </h1>
         <p class="mt-1 font-mono text-xs text-[var(--color-ink-muted)]">
-          Sinkronisasi tiap 3 detik {#if lastSynced}· {lastSynced}{/if}
+          Sinkronisasi tiap 5 detik {#if lastSynced}· {lastSynced}{/if}
         </p>
       </div>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-3">
         <button
           type="button"
           onclick={() => (soundEnabled = !soundEnabled)}
@@ -307,10 +307,10 @@
                       : SERVICE_LABELS[order.service_type]}
                   </span>
                   <span
-                    class="rounded-full px-3 py-0.5 text-xs font-medium {order.status === 'awaiting_acc'
+                    class="rounded-full px-3 py-1 text-xs font-medium {order.status === 'awaiting_acc'
                       ? 'bg-[var(--color-gold)] text-[#14100E]'
                       : order.status === 'rejected'
-                        ? 'bg-[var(--color-accent-soft)] text-[#F6B4AC]'
+                        ? 'bg-[var(--color-error-soft)] text-[var(--color-error-text)]'
                         : 'bg-[var(--color-success-soft)] text-[#A7E6C1]'}"
                   >
                     {STATUS_LABELS[order.status]}
@@ -340,7 +340,7 @@
 
             <div class="mt-4 space-y-2 text-sm">
               {#each entry.items as item (item.id)}
-                <div class="flex flex-wrap justify-between gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-bg-deep)] px-3.5 py-2.5">
+                <div class="flex flex-wrap justify-between gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-bg-deep)] px-4 py-3">
                   <div>
                     <span class="font-semibold text-[var(--color-ink)]">{item.qty}× {item.item_name_snapshot}</span>
                     <span class="ml-1.5 text-xs text-[var(--color-ink-muted)]">
@@ -356,12 +356,12 @@
             </div>
 
             {#if order.reject_reason}
-              <p class="mt-3 rounded-xl border border-[var(--color-accent)]/35 bg-[var(--color-accent-soft)] px-3.5 py-2 text-xs text-[#F6B4AC]">
+              <p class="mt-3 rounded-xl border border-[var(--color-error)]/35 bg-[var(--color-error-soft)] px-4 py-2 text-xs text-[var(--color-error-text)]">
                 Alasan penolakan: {order.reject_reason}
               </p>
             {/if}
 
-            <div class="mt-4 flex flex-wrap items-center justify-end gap-2.5">
+            <div class="mt-4 flex flex-wrap items-center justify-end gap-3">
               {#if order.status === 'awaiting_acc'}
                 {#if rejectTarget === order.order_code}
                   <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
@@ -391,7 +391,7 @@
                   <button
                     type="button"
                     onclick={() => (rejectTarget = order.order_code)}
-                    class="btn-secondary !border-[var(--color-accent)]/60 !text-[#F6B4AC] hover:!bg-[var(--color-accent-soft)]"
+                    class="btn-secondary !border-[var(--color-error)]/60 !text-[var(--color-error-text)] hover:!bg-[var(--color-error-soft)]"
                   >
                     <Icon name="x" class="h-4 w-4" />
                     Tolak

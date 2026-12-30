@@ -105,7 +105,7 @@
               class="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:gap-4"
             >
               <div class="flex items-start gap-3 sm:min-w-0 sm:flex-1 sm:items-center sm:gap-4">
-                <div class="h-[72px] w-[88px] shrink-0 overflow-hidden rounded-xl border border-[var(--color-line)] sm:h-[74px] sm:w-[96px]">
+                <div class="h-[72px] w-[88px] shrink-0 overflow-hidden rounded-xl border border-[var(--color-line)] sm:h-[72px] sm:w-[96px]">
                   <DishVisual slug={item.slug} category={item.category} name={item.name} />
                 </div>
 
@@ -161,7 +161,7 @@
             </h2>
             <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {#each upsells as drink (drink.slug)}
-                <div class="group flex items-center gap-3 overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-deep)] p-2.5 transition-colors hover:border-[var(--color-line-strong)] sm:block sm:p-0">
+                <div class="group flex items-center gap-3 overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-deep)] p-3 transition-colors hover:border-[var(--color-line-strong)] sm:block sm:p-0">
                   <div class="h-16 w-20 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-full sm:rounded-none">
                     <DishVisual slug={drink.slug} category={drink.category} name={drink.name} />
                   </div>
@@ -177,7 +177,7 @@
                           flyToCart(e.currentTarget as HTMLElement);
                           store.addItem(drink);
                         }}
-                        class="shrink-0 cursor-pointer rounded-full border border-[var(--color-line-strong)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-gold)] hover:text-[#14100E]"
+                        class="shrink-0 cursor-pointer rounded-full border border-[var(--color-line-strong)] px-3 py-1 text-[11px] font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-gold)] hover:text-[#14100E]"
                       >
                         + Tambah
                       </button>
@@ -213,7 +213,7 @@
             <p
               class="mt-2 text-xs font-medium {quote.promo_valid
                 ? 'text-[#7DE0A6]'
-                : 'text-[#F6B4AC]'}"
+                : 'text-[var(--color-error-text)]'}"
             >
               {quote.promo_message}
             </p>

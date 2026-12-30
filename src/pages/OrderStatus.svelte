@@ -93,29 +93,29 @@
     <div in:fly={{ y: 18, duration: 300 }} class="flex flex-col gap-6">
       <div class="text-center">
         {#if order.status === 'awaiting_acc'}
-          <span class="animate-gentle-pulse inline-flex items-center gap-2 rounded-full border border-[var(--color-line-strong)] bg-[var(--color-gold-soft)] px-4 py-1.5 text-xs font-medium text-[var(--color-gold-light)]">
+          <span class="animate-gentle-pulse inline-flex items-center gap-2 rounded-full border border-[var(--color-line-strong)] bg-[var(--color-gold-soft)] px-4 py-2 text-xs font-medium text-[var(--color-gold-light)]">
             <Icon name="clock" class="h-3.5 w-3.5" />
             Menunggu konfirmasi pembayaran oleh admin
           </span>
           <h1 class="mt-3 font-display text-3xl font-semibold text-[var(--color-ink)] sm:text-4xl">
             Pesanan Diterima Sistem
           </h1>
-          <p class="mt-1.5 text-sm text-[var(--color-ink-muted)]">
-            Halaman ini terupdate otomatis setiap 3 detik saat admin melakukan ACC.
+          <p class="mt-2 text-sm text-[var(--color-ink-muted)]">
+            Halaman ini diperbarui otomatis saat admin melakukan ACC.
           </p>
         {:else if order.status === 'rejected'}
-          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)] px-4 py-1.5 text-xs font-medium text-[#F6B4AC]">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--color-error)]/40 bg-[var(--color-error-soft)] px-4 py-2 text-xs font-medium text-[var(--color-error-text)]">
             <Icon name="x" class="h-3.5 w-3.5" />
             Pesanan ditolak
           </span>
           <h1 class="mt-3 font-display text-3xl font-semibold text-[var(--color-ink)] sm:text-4xl">
             Pembayaran Belum Terverifikasi
           </h1>
-          <p class="mt-1.5 text-sm text-[#F6B4AC]">
+          <p class="mt-2 text-sm text-[var(--color-error-text)]">
             {order.reject_reason || 'Pembayaran belum masuk.'}
           </p>
         {:else}
-          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--color-success)]/45 bg-[var(--color-success-soft)] px-4 py-1.5 text-xs font-medium text-[#A7E6C1]">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--color-success)]/45 bg-[var(--color-success-soft)] px-4 py-2 text-xs font-medium text-[#A7E6C1]">
             <Icon name="check" class="h-3.5 w-3.5" />
             Pembayaran terverifikasi, {STATUS_LABELS[order.status]}
           </span>

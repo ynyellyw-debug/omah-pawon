@@ -114,7 +114,7 @@
           <p class="mb-3 text-xs font-medium text-[var(--color-ink-muted)]">
             Pilih cepat (Meja 1–12)
           </p>
-          <div class="grid grid-cols-4 gap-2.5">
+          <div class="grid grid-cols-4 gap-3">
             {#each [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as num}
               <button
                 type="button"
@@ -128,7 +128,7 @@
             {/each}
           </div>
 
-          <div class="mt-5 flex flex-col gap-1.5">
+          <div class="mt-5 flex flex-col gap-2">
             <label for="drawer-table-input" class="text-xs font-medium text-[var(--color-ink-muted)]">
               Atau ketik nomor meja (1–99)
             </label>
