@@ -1,6 +1,6 @@
-import { createOrder } from '../_lib/db.ts';
-import type { QuoteLineInput } from '../_lib/domain.ts';
-import { handleApiError, readJsonBody, sendJson, type ApiRequest, type ApiResponse } from '../_lib/http.ts';
+import { createOrder } from '../_lib/db.js';
+import type { QuoteLineInput } from '../_lib/domain.js';
+import { handleApiError, readJsonBody, sendJson, type ApiRequest, type ApiResponse } from '../_lib/http.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'POST') {

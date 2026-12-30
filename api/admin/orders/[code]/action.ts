@@ -1,6 +1,6 @@
-import { getValidAdminSession } from '../../../_lib/auth.ts';
-import { applyAdminOrderAction } from '../../../_lib/db.ts';
-import type { AdminAction } from '../../../_lib/domain.ts';
+import { getValidAdminSession } from '../../../_lib/auth.js';
+import { applyAdminOrderAction } from '../../../_lib/db.js';
+import type { AdminAction } from '../../../_lib/domain.js';
 import {
   getQueryParam,
   handleApiError,
@@ -8,7 +8,7 @@ import {
   sendJson,
   type ApiRequest,
   type ApiResponse,
-} from '../../../_lib/http.ts';
+} from '../../../_lib/http.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'POST') {

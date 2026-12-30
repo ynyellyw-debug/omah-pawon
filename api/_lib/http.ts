@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { DomainError } from './domain.ts';
+import { DomainError } from './domain.js';
 
 export type ApiRequest = IncomingMessage & {
   body?: unknown;

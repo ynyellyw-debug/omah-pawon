@@ -1,6 +1,6 @@
-import { getValidAdminSession } from '../../_lib/auth.ts';
-import { getAdminCounts, getTodaySummary, listAdminOrders } from '../../_lib/db.ts';
-import { getQueryParam, handleApiError, sendJson, type ApiRequest, type ApiResponse } from '../../_lib/http.ts';
+import { getValidAdminSession } from '../../_lib/auth.js';
+import { getAdminCounts, getTodaySummary, listAdminOrders } from '../../_lib/db.js';
+import { getQueryParam, handleApiError, sendJson, type ApiRequest, type ApiResponse } from '../../_lib/http.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'GET') {

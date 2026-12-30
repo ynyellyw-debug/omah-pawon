@@ -12,10 +12,17 @@
 
   let { onDone }: Props = $props();
 
+  const fallbackFeatured: MenuItem[] = [
+    { id: 4, slug: 'rendang-sapi-minang', name: 'Rendang Daging Sapi Minang', region: 'Sumatera Barat', category: 'makan_siang', description: '', price: 32000, calories: 620, rating: 4.9, badge: 'Terlaris', is_upsell: false, is_available: true },
+    { id: 10, slug: 'sate-maranggi-purwakarta', name: 'Sate Maranggi Purwakarta', region: 'Jawa Barat', category: 'makan_malam', description: '', price: 30000, calories: 540, rating: 4.9, badge: 'Terlaris', is_upsell: false, is_available: true },
+    { id: 6, slug: 'rawon-surabaya', name: 'Rawon Daging Surabaya', region: 'Jawa Timur', category: 'makan_siang', description: '', price: 26000, calories: 490, rating: 4.9, badge: 'Kluwek Asli', is_upsell: false, is_available: true },
+    { id: 16, slug: 'es-pisang-ijo-makassar', name: 'Es Pisang Ijo Makassar', region: 'Sulawesi Selatan', category: 'minuman', description: '', price: 16000, calories: 320, rating: 4.9, badge: 'Favorit', is_upsell: false, is_available: true },
+  ];
+
   let serviceType = $state<ServiceType>(store.session.serviceType || 'dine_in');
   let tableInput = $state(String(store.session.tableNumber ?? 5));
   let errorMsg = $state('');
-  let featured = $state<MenuItem[]>([]);
+  let featured = $state<MenuItem[]>(fallbackFeatured);
 
   $effect(() => {
     void fetchMenu('all')

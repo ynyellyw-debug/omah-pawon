@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { createClient, type Client as LibsqlClient, type InValue } from '@libsql/client';
+import type { InValue } from '@libsql/client';
 import pg from 'pg';
 import {
   DomainError,
@@ -20,7 +20,7 @@ import {
   type PaymentMethod,
   type QuoteLineInput,
   type ServiceType,
-} from './domain.ts';
+} from './domain.js';
 
 const { Pool } = pg;
 
@@ -112,8 +112,15 @@ function toPgSql(sql: string): string {
   return out;
 }
 
-function createDriver(): { driver: SqlDriver; url: string } {
-  const url = (process.env.DATABASE_URL ?? '').trim() || 'file:./data/omah_pawon.db';
+async function createDriver(): Promise<{ driver: SqlDriver; url: string }> {
+  const rawUrl = (process.env.DATABASE_URL ?? '').trim();
+  if (!rawUrl && process.env.VERCEL === '1') {
+    throw new DomainError(
+      500,
+      'DATABASE_URL belum dikonfigurasi di Vercel Environment Variables.'
+    );
+  }
+  const url = rawUrl || 'file:./data/omah_pawon.db';
 
   if (url.startsWith('postgres://') || url.startsWith('postgresql://')) {
     const isLocal = url.includes('localhost') || url.includes('127.0.0.1');
@@ -143,7 +150,8 @@ function createDriver(): { driver: SqlDriver; url: string } {
     }
   }
 
-  const client: LibsqlClient = createClient({
+  const { createClient } = await import('@libsql/client');
+  const client = createClient({
     url,
     authToken: process.env.DATABASE_AUTH_TOKEN || undefined,
   });
@@ -176,7 +184,7 @@ function createDriver(): { driver: SqlDriver; url: string } {
 export async function getDb(): Promise<SqlDriver> {
   const targetUrl = (process.env.DATABASE_URL ?? '').trim() || 'file:./data/omah_pawon.db';
   if (!cachedDriver || cachedUrl !== targetUrl) {
-    const created = createDriver();
+    const created = await createDriver();
     cachedDriver = created.driver;
     cachedUrl = created.url;
     initPromise = null;

@@ -1,5 +1,5 @@
-import { getMenuCounts, getMerchantConfig, listAddons, listMenu } from './_lib/db.ts';
-import { getQueryParam, handleApiError, type ApiRequest, type ApiResponse } from './_lib/http.ts';
+import { getMenuCounts, getMerchantConfig, listAddons, listMenu } from './_lib/db.js';
+import { getQueryParam, handleApiError, type ApiRequest, type ApiResponse } from './_lib/http.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'GET') {

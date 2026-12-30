@@ -1,5 +1,5 @@
-import { getValidAdminSession } from '../_lib/auth.ts';
-import { handleApiError, sendJson, type ApiRequest, type ApiResponse } from '../_lib/http.ts';
+import { getValidAdminSession } from '../_lib/auth.js';
+import { handleApiError, sendJson, type ApiRequest, type ApiResponse } from '../_lib/http.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'GET') {

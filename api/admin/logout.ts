@@ -2,8 +2,8 @@ import {
   buildClearSessionCookie,
   deleteAdminSession,
   isProductionRequest,
-} from '../_lib/auth.ts';
-import { handleApiError, sendJson, type ApiRequest, type ApiResponse } from '../_lib/http.ts';
+} from '../_lib/auth.js';
+import { handleApiError, sendJson, type ApiRequest, type ApiResponse } from '../_lib/http.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'POST') {

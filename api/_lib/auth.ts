@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import type { IncomingMessage } from 'node:http';
-import { getDb } from './db.ts';
-import { parseCookies } from './http.ts';
+import { getDb } from './db.js';
+import { parseCookies } from './http.js';
 
 export const ADMIN_COOKIE_NAME = 'op_admin_session';
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
