@@ -38,18 +38,18 @@
 </script>
 
 <header
-  class="no-print sticky top-0 z-40 h-[76px] border-b border-[var(--color-line)] bg-[#14100E]/96"
+  class="no-print sticky top-0 z-40 h-[68px] border-b border-[var(--color-line)] bg-[#14100E] sm:h-[76px]"
 >
-  <div class="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-6 lg:px-8">
     <button
       type="button"
       onclick={() => goSection('top')}
-      class="group flex shrink-0 cursor-pointer items-center gap-3 text-left"
+      class="group flex shrink-0 cursor-pointer items-center gap-2.5 text-left sm:gap-3"
     >
       <img
         src="/images/omah-pawon-logo.png"
         alt="Logo Omah Pawon"
-        class="h-12 w-12 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+        class="h-10 w-10 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12"
       />
       <span class="hidden sm:block">
         <span class="font-brand block text-[19px] font-semibold leading-none tracking-[0.06em] text-[var(--color-gold-light)]">

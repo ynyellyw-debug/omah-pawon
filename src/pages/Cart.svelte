@@ -60,10 +60,10 @@
   );
 </script>
 
-<section class="relative z-20 mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8">
-  <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+<section class="relative z-20 mx-auto max-w-[1320px] px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-7 sm:gap-4">
     <div>
-      <h1 class="font-display text-3xl font-semibold text-[var(--color-ink)] sm:text-4xl">
+      <h1 class="font-display text-2xl font-semibold text-[var(--color-ink)] sm:text-4xl">
         Keranjang Pesanan
       </h1>
       <p class="mt-1 text-sm text-[var(--color-ink-muted)]">
@@ -102,43 +102,53 @@
             <div
               animate:flip={{ duration: 260 }}
               in:fly={{ y: 12, duration: 200 }}
-              class="flex flex-wrap items-center gap-4 py-4 first:pt-0 last:pb-0 sm:flex-nowrap"
+              class="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:gap-4"
             >
-              <div class="h-[74px] w-[96px] shrink-0 overflow-hidden rounded-xl border border-[var(--color-line)]">
-                <DishVisual slug={item.slug} category={item.category} name={item.name} />
+              <div class="flex items-start gap-3 sm:min-w-0 sm:flex-1 sm:items-center sm:gap-4">
+                <div class="h-[72px] w-[88px] shrink-0 overflow-hidden rounded-xl border border-[var(--color-line)] sm:h-[74px] sm:w-[96px]">
+                  <DishVisual slug={item.slug} category={item.category} name={item.name} />
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-display text-base font-semibold leading-snug text-[var(--color-ink)] sm:text-lg">
+                    {item.name}
+                  </h3>
+                  <p class="mt-1 text-xs leading-relaxed text-[var(--color-ink-muted)]">
+                    {[item.spiceOrTemp, ...item.addons.map((a) => `+ ${a.name}`)].join(', ')}
+                  </p>
+                  {#if item.note}
+                    <p class="mt-0.5 text-xs italic text-[var(--color-gold-light)]">"{item.note}"</p>
+                  {/if}
+                  <p class="tabular mt-1.5 hidden text-sm font-semibold text-[var(--color-gold-light)] sm:block">
+                    {formatRupiah(unitTotal * item.qty)}
+                  </p>
+                </div>
               </div>
 
-              <div class="min-w-0 flex-1">
-                <h3 class="font-display text-lg font-semibold text-[var(--color-ink)]">{item.name}</h3>
-                <p class="mt-0.5 text-xs text-[var(--color-ink-muted)]">
-                  {[item.spiceOrTemp, ...item.addons.map((a) => `+ ${a.name}`)].join(', ')}
-                </p>
-                {#if item.note}
-                  <p class="mt-0.5 text-xs italic text-[var(--color-gold-light)]">"{item.note}"</p>
-                {/if}
-                <p class="tabular mt-1 text-sm font-semibold text-[var(--color-gold-light)]">
+              <div class="flex items-center justify-between gap-3 sm:justify-end">
+                <p class="tabular text-sm font-semibold text-[var(--color-gold-light)] sm:hidden">
                   {formatRupiah(unitTotal * item.qty)}
                 </p>
-              </div>
 
-              <div class="flex items-center rounded-full border border-[var(--color-line)] bg-[var(--color-bg-deep)]">
-                <button
-                  type="button"
-                  onclick={() => store.updateQty(item.key, item.qty - 1)}
-                  class="flex h-9 w-9 cursor-pointer items-center justify-center text-[var(--color-ink)] hover:text-[var(--color-gold)]"
-                  aria-label="Kurangi jumlah"
-                >
-                  <Icon name="minus" class="h-3.5 w-3.5" />
-                </button>
-                <span class="tabular w-7 text-center text-sm font-semibold">{item.qty}</span>
-                <button
-                  type="button"
-                  onclick={() => store.updateQty(item.key, item.qty + 1)}
-                  class="flex h-9 w-9 cursor-pointer items-center justify-center text-[var(--color-ink)] hover:text-[var(--color-gold)]"
-                  aria-label="Tambah jumlah"
-                >
-                  <Icon name="plus" class="h-3.5 w-3.5" />
-                </button>
+                <div class="flex shrink-0 items-center rounded-full border border-[var(--color-line)] bg-[var(--color-bg-deep)]">
+                  <button
+                    type="button"
+                    onclick={() => store.updateQty(item.key, item.qty - 1)}
+                    class="flex h-9 w-9 cursor-pointer items-center justify-center text-[var(--color-ink)] hover:text-[var(--color-gold)]"
+                    aria-label="Kurangi jumlah"
+                  >
+                    <Icon name="minus" class="h-3.5 w-3.5" />
+                  </button>
+                  <span class="tabular w-7 text-center text-sm font-semibold">{item.qty}</span>
+                  <button
+                    type="button"
+                    onclick={() => store.updateQty(item.key, item.qty + 1)}
+                    class="flex h-9 w-9 cursor-pointer items-center justify-center text-[var(--color-ink)] hover:text-[var(--color-gold)]"
+                    aria-label="Tambah jumlah"
+                  >
+                    <Icon name="plus" class="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
           {/each}
@@ -151,13 +161,13 @@
             </h2>
             <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {#each upsells as drink (drink.slug)}
-                <div class="group overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-deep)] transition-colors hover:border-[var(--color-line-strong)]">
-                  <div class="h-24 overflow-hidden">
+                <div class="group flex items-center gap-3 overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-deep)] p-2.5 transition-colors hover:border-[var(--color-line-strong)] sm:block sm:p-0">
+                  <div class="h-16 w-20 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-full sm:rounded-none">
                     <DishVisual slug={drink.slug} category={drink.category} name={drink.name} />
                   </div>
-                  <div class="p-3">
+                  <div class="min-w-0 flex-1 sm:p-3">
                     <p class="truncate text-sm font-medium text-[var(--color-ink)]">{drink.name}</p>
-                    <div class="mt-2 flex items-center justify-between gap-2">
+                    <div class="mt-1.5 flex items-center justify-between gap-2 sm:mt-2">
                       <span class="tabular text-xs font-semibold text-[var(--color-gold-light)]">
                         {formatRupiah(drink.price)}
                       </span>
@@ -167,7 +177,7 @@
                           flyToCart(e.currentTarget as HTMLElement);
                           store.addItem(drink);
                         }}
-                        class="cursor-pointer rounded-full border border-[var(--color-line-strong)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-gold)] hover:text-[#14100E]"
+                        class="shrink-0 cursor-pointer rounded-full border border-[var(--color-line-strong)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-gold)] hover:text-[#14100E]"
                       >
                         + Tambah
                       </button>
